@@ -17,7 +17,7 @@ header button{background:#ffffff26;color:#fff;border:0;padding:6px 12px;border-r
 main{padding:14px;max-width:760px;margin:auto}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px}
 .item{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:8px;font:inherit;color:var(--tx)}
-input,select{width:100%;padding:10px;margin:4px 0 8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+input,select,textarea{width:100%;padding:10px;margin:4px 0 8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
 .btn{background:var(--pr);color:#fff;border:0;padding:10px 16px;border-radius:8px;font:inherit;font-weight:700}
 .btn.alt{background:none;color:var(--pr);border:1px solid var(--pr)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -30,7 +30,7 @@ th,td{padding:7px 6px;border-bottom:1px solid var(--bd);white-space:nowrap}
 th.d{color:var(--dead)}th.f{color:var(--feed)}th.g{border-bottom:0}
 td.c{font-weight:700}tr[data-d]{cursor:pointer}
 .err{color:var(--dead);min-height:22px;font-size:14px}.mut{color:var(--mut);font-size:14px}
-</style>
+.bd{background:var(--dead);color:#fff;border-radius:10px;padding:1px 8px;font-size:13px;margin-inline-start:8px}.mg{border-inline-start:4px solid var(--pr)}.st{font-size:13px;padding:2px 8px;border-radius:10px;background:var(--bg);margin-inline-start:6px}.st.pending{color:var(--feed)}.st.approved,.st.delivered{color:var(--pr)}.st.rejected{color:var(--dead)}[hidden]{display:none!important}.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}.chip{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:16px;padding:6px 14px;font:inherit}.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}.ty{font-size:13px;color:var(--pr);font-weight:700;margin-inline-end:6px}#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,40px);background:var(--pr);color:#fff;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90%;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}.hot{color:var(--dead);font-weight:700}small{font-size:11px}</style>
 </head>
 <body>
 <header><button id="back" hidden></button><h1 id="title"></h1><button id="lg"></button><button id="out" hidden></button></header>
@@ -39,8 +39,8 @@ td.c{font-weight:700}tr[data-d]{cursor:pointer}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc as _sd,addDoc as _ad,collection,getDocs as _gd,getDocsFromCache} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,createUserWithEmailAndPassword,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc as _sd,addDoc as _ad,collection,getDocs as _gd,getDocsFromCache,query,where,orderBy,limit,updateDoc as _ud,deleteDoc as _dd,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const cfg={apiKey:"AIzaSyCEl2-1jF5_QHZte4RnZdN3cOWEXouvuD0",authDomain:"farms-a8a78.firebaseapp.com",projectId:"farms-a8a78",storageBucket:"farms-a8a78.firebasestorage.app",messagingSenderId:"920207535248",appId:"1:920207535248:web:c4fda34e59fd49d7d37c15"};
 const app=initializeApp(cfg),auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
@@ -56,19 +56,19 @@ allFarms:"كل المزارع",noFarms:"ما في مزارع. أضف أول مز
 addUser:"إضافة مستخدم لمزرعة",uEmail:"إيميل المستخدم",uPass:"كلمة سر (6 حروف أو أكتر)",mkUser:"إنشاء المستخدم",fill:"كمّل الإيميل وكلمة السر والمزرعة",made:"تم إنشاء المستخدم",fail:"ما اتعمل: ",
 farm:"المزرعة",noHouses:"ما في عنابر. أضف أول عنبر.",addHouse:"إضافة عنبر",houseEx:"مثلاً: عنبر 1",saveHouse:"حفظ العنبر",
 tM:"إجمالي النفوق",tF:"إجمالي العلف",log:"تسجيل يوم",mAM:"نفوق صباح",mPM:"نفوق مساء",fAM:"علف صباح",fPM:"علف مساء",save:"حفظ اليوم",
-date:"التاريخ",am:"ص",pm:"م",tot:"المجموع",cum:"التراكمي",mort:"النفوق",feed:"العلف",none:"ما في سجلات لسه",tap:"اضغط على أي يوم لتعديله.",rep:"التقرير",p7:"آخر 7 أيام",p30:"آخر 30 يوم",pall:"الكل",img:"حفظ كصورة",shr:"مشاركة",noshare:"المشاركة غير مدعومة هنا، اتحفظت الصورة بدالها",other:"English"},
+date:"التاريخ",am:"ص",pm:"م",tot:"المجموع",cum:"التراكمي",mort:"النفوق",feed:"العلف",none:"ما في سجلات لسه",tap:"اضغط على أي يوم لتعديله.",rep:"التقرير",p7:"آخر 7 أيام",p30:"آخر 30 يوم",pall:"الكل",img:"حفظ كصورة",shr:"مشاركة",noshare:"المشاركة غير مدعومة هنا، اتحفظت الصورة بدالها",feedReq:"الطلبات",notes:"الملاحظات",newReq:"طلب جديد",allH:"كل العنابر / عام",qty:"الكمية",bag:"شوال",kg:"كيلو",rnote:"ملاحظة (اختياري)",send:"إرسال الطلب",noReq:"ما في طلبات",st_pending:"قيد الانتظار",st_approved:"تمت الموافقة",st_rejected:"مرفوض",st_delivered:"تم التسليم",approve:"موافقة",reject:"رفض",deliver:"تم التسليم",reason:"سبب الرفض (اختياري)",reply:"رد الإدارة",badQty:"اكتب كمية صحيحة",newNote:"ملاحظة جديدة",ntext:"اكتب الملاحظة...",post:"نشر",noNotes:"ما في ملاحظات",mgr:"الإدارة",sup:"مشرف",del:"حذف",sure:"متأكد؟",allT:"الكل",ty_feed:"علف",ty_maint:"صيانة",ty_med:"أدوية",ty_saw:"نشارة",itemName:"اسم الدواء",desc:"وصف المشكلة أو المطلوب",normal:"عادي",urgent:"عاجل",box:"علبة",bottle:"زجاجة",truck:"نقلة",st_done:"تم التنفيذ",done:"تم التنفيذ",badDesc:"اكتب وصف الصيانة",badItem:"اكتب اسم الدواء",nDec:"تحديث على طلبك",users:"المستخدمون",off:"موقوف",enable:"تفعيل",disable:"إيقاف",resetPw:"إعادة تعيين كلمة السر",resetSent:"اتبعتت رسالة إعادة التعيين للإيميل",noUsers:"ما في مستخدمين",disabledMsg:"الحساب ده موقوف. كلّم المدير.",flock:"القطيع",chicks:"عدد الكتاكيت",age:"عمر القطيع (يوم)",mortPct:"نسبة النفوق التراكمي",left:"المتبقي",saveFlock:"حفظ بيانات القطيع",badFlock:"اكتب عدد الكتاكيت وتاريخ الاستلام",other:"English"},
 en:{app:"Farm Log",back:"Back",out:"Log out",login:"Log in",email:"Email",pass:"Password",go:"Log in",bad:"Wrong email or password",nolink:"This account is not linked to a farm. Contact the manager.",
 allFarms:"All farms",noFarms:"No farms yet. Add the first farm.",addFarm:"Add farm",farmName:"Farm name",saveFarm:"Save farm",
 addUser:"Add user to a farm",uEmail:"User email",uPass:"Password (6+ characters)",mkUser:"Create user",fill:"Fill in email, password and farm",made:"User created",fail:"Failed: ",
 farm:"Farm",noHouses:"No houses yet. Add the first house.",addHouse:"Add house",houseEx:"e.g. House 1",saveHouse:"Save house",
 tM:"Total mortality",tF:"Total feed",log:"Log a day",mAM:"Mortality AM",mPM:"Mortality PM",fAM:"Feed AM",fPM:"Feed PM",save:"Save day",
-date:"Date",am:"AM",pm:"PM",tot:"Total",cum:"Cumulative",mort:"Mortality",feed:"Feed",none:"No records yet",tap:"Tap any day to edit it.",rep:"Report",p7:"Last 7 days",p30:"Last 30 days",pall:"All",img:"Save as image",shr:"Share",noshare:"Sharing is not supported here; the image was saved instead",other:"عربي"}
+date:"Date",am:"AM",pm:"PM",tot:"Total",cum:"Cumulative",mort:"Mortality",feed:"Feed",none:"No records yet",tap:"Tap any day to edit it.",rep:"Report",p7:"Last 7 days",p30:"Last 30 days",pall:"All",img:"Save as image",shr:"Share",noshare:"Sharing is not supported here; the image was saved instead",feedReq:"Requests",notes:"Notes",newReq:"New request",allH:"All houses / general",qty:"Quantity",bag:"Bags",kg:"Kg",rnote:"Note (optional)",send:"Send request",noReq:"No requests",st_pending:"Pending",st_approved:"Approved",st_rejected:"Rejected",st_delivered:"Delivered",approve:"Approve",reject:"Reject",deliver:"Mark delivered",reason:"Reason for rejection (optional)",reply:"Management reply",badQty:"Enter a valid quantity",newNote:"New note",ntext:"Write a note...",post:"Post",noNotes:"No notes",mgr:"Management",sup:"Supervisor",del:"Delete",sure:"Are you sure?",allT:"All",ty_feed:"Feed",ty_maint:"Maintenance",ty_med:"Medicine",ty_saw:"Sawdust",itemName:"Medicine name",desc:"Describe the problem or need",normal:"Normal",urgent:"Urgent",box:"Boxes",bottle:"Bottles",truck:"Truckloads",st_done:"Done",done:"Mark done",badDesc:"Describe the maintenance issue",badItem:"Enter the medicine name",nDec:"Update on your request",users:"Users",off:"Disabled",enable:"Enable",disable:"Disable",resetPw:"Reset password",resetSent:"Password reset email sent",noUsers:"No users",disabledMsg:"This account is disabled. Contact the manager.",flock:"Flock",chicks:"Chicks placed",age:"Flock age (days)",mortPct:"Cumulative mortality",left:"Remaining",saveFlock:"Save flock info",badFlock:"Enter chick count and placement date",other:"عربي"}
 };
 let lang="ar";try{lang=localStorage.getItem("lang")||"ar"}catch{}
 const t=k=>T[lang][k];
 let fname="",me=null,back=null,cur=()=>{},ttl="app";
 
-function head(title,backFn){
+function head(title,backFn){stopLive();
   ttl=title;
   document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
   document.title=t("app");
@@ -97,6 +97,7 @@ onAuthStateChanged(auth,async u=>{
   if(!u)return loginView();
   const s=await getDoc(doc(db,"users",u.uid));
   if(!s.exists()){await signOut(auth);loginView("nolink");return}
+  if(s.data().disabled){await signOut(auth);loginView("disabledMsg");return}
   me={uid:u.uid,...s.data()};
   me.role==="manager"?farmsView():housesView(me.farmId);
 });
@@ -105,14 +106,14 @@ onAuthStateChanged(auth,async u=>{
 async function farmsView(){
   cur=farmsView;head("allFarms");
   const fs=await getDocs(collection(db,"farms"));
-  const farms=fs.docs.map(d=>({id:d.id,name:d.data().name}));
-  main.innerHTML=(farms.map(f=>`<button class="item" data-f="${f.id}">${esc(f.name)}</button>`).join("")||`<p class="mut">${t("noFarms")}</p>`)+
+  const farms=await Promise.all(fs.docs.map(async d=>({id:d.id,name:d.data().name,p:(await getDocs(query(collection(db,"farms",d.id,"feedRequests"),where("status","==","pending"))).catch(()=>({size:0}))).size})));
+  main.innerHTML=(farms.map(f=>`<button class="item" data-f="${f.id}">${esc(f.name)}${f.p?`<span class="bd">${f.p}</span>`:""}</button>`).join("")||`<p class="mut">${t("noFarms")}</p>`)+
   `<div class="card"><h2>${t("addFarm")}</h2><input id="fn" placeholder="${t("farmName")}"><button class="btn" id="af">${t("saveFarm")}</button></div>
   <div class="card"><h2>${t("addUser")}</h2>
   <input id="ue" type="email" dir="ltr" placeholder="${t("uEmail")}"><input id="up" type="text" dir="ltr" placeholder="${t("uPass")}">
   <select id="uf">${farms.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join("")}</select>
   <div class="err" id="err"></div><button class="btn" id="au">${t("mkUser")}</button></div>`;
-  main.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>housesView(b.dataset.f));
+  main.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>housesView(b.dataset.f));watchFarms(farms);main.insertAdjacentHTML("afterbegin",`<button class="btn alt" id="um" style="margin-bottom:10px">${t("users")}</button>`);$("#um").onclick=usersView;
   $("#af").onclick=async()=>{const v=$("#fn").value.trim();if(!v)return;await addDoc(collection(db,"farms"),{name:v});farmsView()};
   $("#au").onclick=async()=>{
     const e=$("#ue").value.trim(),p=$("#up").value,f=$("#uf").value;
@@ -135,22 +136,22 @@ async function housesView(farmId){
   const houses=hs.docs.map(d=>({id:d.id,name:d.data().name})).sort((a,b)=>a.name.localeCompare(b.name,lang,{numeric:true}));
   main.innerHTML=(houses.map(h=>`<button class="item" data-h="${h.id}">${esc(h.name)}</button>`).join("")||`<p class="mut">${t("noHouses")}</p>`)+
   `<div class="card"><h2>${t("addHouse")}</h2><input id="hn" placeholder="${t("houseEx")}"><button class="btn" id="ah">${t("saveHouse")}</button></div>`;
-  main.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>houseView(farmId,b.dataset.h,houses.find(h=>h.id===b.dataset.h).name));
+  main.insertAdjacentHTML("afterbegin",`<div class="row" style="margin-bottom:10px"><button class="btn" id="nf">${t("feedReq")}</button><button class="btn alt" id="nn">${t("notes")}</button></div>`);$("#nf").onclick=()=>feedView(farmId);$("#nn").onclick=()=>notesView(farmId);watchFarm(farmId);main.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>houseView(farmId,b.dataset.h,houses.find(h=>h.id===b.dataset.h).name));
   $("#ah").onclick=async()=>{const v=$("#hn").value.trim();if(!v)return;await addDoc(collection(db,"farms",farmId,"houses"),{name:v});housesView(farmId)};
 }
 
 /* ---------- السجل اليومي ---------- */
 async function houseView(farmId,hid,hname){
   cur=()=>houseView(farmId,hid,hname);head(hname,()=>housesView(farmId));
-  const rs=await getDocs(collection(db,"farms",farmId,"houses",hid,"records"));
+  const rs=await getDocs(collection(db,"farms",farmId,"houses",hid,"records"));let hd={};try{hd=(await getDoc(doc(db,"farms",farmId,"houses",hid))).data()||{}}catch{}const chicks=n(hd.chicks),start=hd.start||"";
   const recs=rs.docs.map(d=>({d:d.id,...d.data()})).sort((a,b)=>a.d<b.d?-1:1);
   let cm=0,cf=0;
   const rows=recs.map(r=>{
     const tm=n(r.mM)+n(r.mE),tf=n(r.fM)+n(r.fE);cm+=tm;cf+=tf;
-    return {...r,tm,tf,cm,cf};
+    return {...r,tm,tf,cm,cf,pc:chicks?tm/chicks*100:0};
   });
-  const today=new Date().toISOString().slice(0,10);
-  main.innerHTML=`<div class="sum"><div><span class="mut">${t("tM")}</span><b style="color:var(--dead)">${cm}</b></div><div><span class="mut">${t("tF")}</span><b style="color:var(--feed)">${cf}</b></div></div>
+  const today=new Date().toISOString().slice(0,10);const LIMIT=0.5;rows.chicks=chicks;rows.start=start;const age=start?Math.max(0,Math.floor((Date.now()-new Date(start))/864e5))+1:0;const cpct=chicks?cm/chicks*100:0;const flockCard=()=>`<div class="card"><h2>${t("flock")}</h2><div class="sum"><div><span class="mut">${t("chicks")}</span><b>${chicks||"—"}</b></div><div><span class="mut">${t("age")}</span><b>${start?age:"—"}</b></div></div><div class="sum" style="margin-top:8px"><div><span class="mut">${t("mortPct")}</span><b style="color:var(--dead)">${chicks?cpct.toFixed(2)+"%":"—"}</b></div><div><span class="mut">${t("left")}</span><b>${chicks?chicks-cm:"—"}</b></div></div>${me.role==="manager"?`<div class="row" style="margin-top:10px"><input id="fch" type="number" min="1" inputmode="numeric" placeholder="${t("chicks")}" value="${chicks||""}"><input id="fdt" type="date" value="${start}"></div><button class="btn alt" id="fsv">${t("saveFlock")}</button>`:""}</div>`;
+  main.innerHTML=flockCard()+`<div class="sum"><div><span class="mut">${t("tM")}</span><b style="color:var(--dead)">${cm}</b></div><div><span class="mut">${t("tF")}</span><b style="color:var(--feed)">${cf}</b></div></div>
   <div class="card" style="margin-top:12px"><h2>${t("log")}</h2>
   <input id="dt" type="date" value="${today}">
   <div class="row"><div><label class="mut">${t("mAM")}</label><input id="mM" type="number" min="0" inputmode="numeric"></div><div><label class="mut">${t("mPM")}</label><input id="mE" type="number" min="0" inputmode="numeric"></div>
@@ -158,9 +159,9 @@ async function houseView(farmId,hid,hname){
   <button class="btn" id="sv">${t("save")}</button></div>
   <div class="card"><h2>${t("rep")}</h2><select id="per"><option value="7">${t("p7")}</option><option value="30">${t("p30")}</option><option value="all">${t("pall")}</option></select><div class="row"><button class="btn" id="si">${t("img")}</button><button class="btn alt" id="sh">${t("shr")}</button></div></div>
   <div class="card wrap"><table><tr><th class="g"></th><th class="d g" colspan="4">${t("mort")}</th><th class="f g" colspan="4">${t("feed")}</th></tr><tr><th>${t("date")}</th><th class="d">${t("am")}</th><th class="d">${t("pm")}</th><th class="d">${t("tot")}</th><th class="d">${t("cum")}</th><th class="f">${t("am")}</th><th class="f">${t("pm")}</th><th class="f">${t("tot")}</th><th class="f">${t("cum")}</th></tr>
-  ${rows.map(r=>`<tr data-d="${r.d}"><td>${r.d}</td><td>${n(r.mM)}</td><td>${n(r.mE)}</td><td>${r.tm}</td><td class="c">${r.cm}</td><td>${n(r.fM)}</td><td>${n(r.fE)}</td><td>${r.tf}</td><td class="c">${r.cf}</td></tr>`).join("")||`<tr><td colspan="9" class="mut">${t("none")}</td></tr>`}</table>
+  ${rows.map(r=>`<tr data-d="${r.d}"><td>${r.d}</td><td>${n(r.mM)}</td><td>${n(r.mE)}</td><td${chicks&&r.pc>LIMIT?` class="hot"`:""}>${r.tm}${chicks?`<small class="mut"> ${r.pc.toFixed(2)}%</small>`:""}</td><td class="c">${r.cm}</td><td>${n(r.fM)}</td><td>${n(r.fE)}</td><td>${r.tf}</td><td class="c">${r.cf}</td></tr>`).join("")||`<tr><td colspan="9" class="mut">${t("none")}</td></tr>`}</table>
   <p class="mut">${t("tap")}</p></div>`;
-  $("#si").onclick=()=>report(rows,hname,false);$("#sh").onclick=()=>report(rows,hname,true);
+  $("#si").onclick=()=>report(rows,hname,false);$("#sh").onclick=()=>report(rows,hname,true);const fsv=$("#fsv");if(fsv)fsv.onclick=async()=>{const c=Number($("#fch").value),d=$("#fdt").value;if(!(c>0)||!d)return alert(t("badFlock"));await updateDoc(doc(db,"farms",farmId,"houses",hid),{chicks:c,start:d});houseView(farmId,hid,hname)};
   main.querySelectorAll("tr[data-d]").forEach(tr=>tr.onclick=()=>{
     const r=recs.find(x=>x.d===tr.dataset.d);
     $("#dt").value=r.d;["mM","mE","fM","fE"].forEach(k=>$("#"+k).value=n(r[k]));scrollTo(0,0);
@@ -184,7 +185,7 @@ async function report(rows,hname,share){
   const th=(x,c,sp)=>`<th ${sp?`colspan="${sp}"`:""} style="padding:6px 4px;color:${c};font-size:15px">${x}</th>`;
   const box=(l,v,c)=>`<div style="flex:1;background:#eceff0;border-radius:8px;padding:10px"><div style="font-size:13px;color:#68766f">${l}</div><b style="font-size:24px;color:${c}">${v}</b></div>`;
   el.innerHTML=`<div style="background:#2f5d50;color:#fff;padding:14px 18px;border-radius:10px"><div style="font-size:24px;font-weight:700">${esc(fname)} — ${esc(hname)}</div><div style="font-size:15px;opacity:.85">${list[0].d} → ${list[list.length-1].d}</div></div>
-  <div style="display:flex;gap:10px;margin:14px 0">${box(t("tM"),sum("tm"),"#a63d2f")}${box(t("tF"),sum("tf"),"#9a6b00")}${box(t("cum")+" · "+t("mort"),last.cm,"#a63d2f")}${box(t("cum")+" · "+t("feed"),last.cf,"#9a6b00")}</div>
+  <div style="display:flex;gap:10px;margin:14px 0">${box(t("tM"),sum("tm"),"#a63d2f")}${box(t("tF"),sum("tf"),"#9a6b00")}${box(t("cum")+" · "+t("mort")+(rows.chicks?" · "+(last.cm/rows.chicks*100).toFixed(2)+"%":""),last.cm,"#a63d2f")}${box(t("cum")+" · "+t("feed"),last.cf,"#9a6b00")}</div>
   <table style="border-collapse:collapse;width:100%"><tr>${th("","#000")}${th(t("mort"),"#a63d2f",4)}${th(t("feed"),"#9a6b00",4)}</tr>
   <tr>${th(t("date"),"#1b2a26")}${[t("am"),t("pm"),t("tot"),t("cum")].map(x=>th(x,"#a63d2f")).join("")}${[t("am"),t("pm"),t("tot"),t("cum")].map(x=>th(x,"#9a6b00")).join("")}</tr>
   ${list.map(r=>`<tr>${[r.d,n(r.mM),n(r.mE),r.tm,r.cm,n(r.fM),n(r.fE),r.tf,r.cf].map((v,i)=>`<td style="${td}${i===4||i===8?";font-weight:700":""}">${v}</td>`).join("")}</tr>`).join("")}</table>`;
@@ -199,6 +200,169 @@ async function report(rows,hname,share){
     else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);if(share)alert(t("noshare"))}
   }catch(e){if(e.name!=="AbortError")alert(t("fail")+e.message)}
   finally{el.remove()}
+}
+
+/* ---------- طلبات العلف والملاحظات ---------- */
+const updateDoc=(...a)=>fire(_ud(...a)),deleteDoc=(...a)=>fire(_dd(...a));
+const fmt=ts=>new Date(ts).toLocaleString(lang==="ar"?"ar-u-nu-latn":"en-GB",{dateStyle:"short",timeStyle:"short"});
+const who=()=>auth.currentUser?.email||"";
+
+/* ---------- الطلبات: علف / صيانة / أدوية / نشارة ---------- */
+const UNITS={feed:["bag","kg"],saw:["bag","truck"],med:["box","bottle","kg"]};
+let rtype="all";
+async function feedView(farmId){
+  cur=()=>feedView(farmId);head("feedReq",()=>housesView(farmId));markSeen(farmId,"req");
+  const isM=me.role==="manager";
+  const [hs,rs]=await Promise.all([getDocs(collection(db,"farms",farmId,"houses")),getDocs(query(collection(db,"farms",farmId,"feedRequests"),orderBy("ts","desc"),limit(50)))]);
+  const houses=hs.docs.map(d=>({id:d.id,name:d.data().name}));
+  const all=rs.docs.map(d=>({id:d.id,type:"feed",...d.data()}));
+  const reqs=rtype==="all"?all:all.filter(r=>r.type===rtype);
+  const chips=`<div class="chips">${["all","feed","maint","med","saw"].map(k=>`<button class="chip${rtype===k?" on":""}" data-t="${k}">${k==="all"?t("allT"):t("ty_"+k)}</button>`).join("")}</div>`;
+  const form=isM?"":`<div class="card"><h2>${t("newReq")}</h2>
+  <select id="rt">${["feed","maint","med","saw"].map(k=>`<option value="${k}">${t("ty_"+k)}</option>`).join("")}</select>
+  <select id="rh"><option value="">${t("allH")}</option>${houses.map(h=>`<option value="${h.id}">${esc(h.name)}</option>`).join("")}</select>
+  <input id="ri" placeholder="${t("itemName")}" hidden>
+  <textarea id="rd" rows="2" placeholder="${t("desc")}" hidden></textarea>
+  <select id="rp" hidden><option value="normal">${t("normal")}</option><option value="urgent">${t("urgent")}</option></select>
+  <div class="row" id="rqr"><input id="rq" type="number" min="1" inputmode="numeric" placeholder="${t("qty")}"><select id="ru"></select></div>
+  <input id="rn" placeholder="${t("rnote")}"><button class="btn" id="rs">${t("send")}</button></div>`;
+  const stx=r=>t(r.type==="maint"&&r.status==="delivered"?"st_done":"st_"+r.status);
+  const ttl=r=>r.type==="maint"?esc(r.desc||""):`<b>${r.qty} ${t(r.unit)}</b>${r.item?" · "+esc(r.item):""}`;
+  const btns=r=>!isM?"":r.status==="pending"?`<div class="row" style="margin-top:8px"><button class="btn" data-a="approved" data-i="${r.id}">${t("approve")}</button><button class="btn alt" data-a="rejected" data-i="${r.id}">${t("reject")}</button></div>`:r.status==="approved"?`<div style="margin-top:8px"><button class="btn" data-a="delivered" data-i="${r.id}">${t(r.type==="maint"?"done":"deliver")}</button></div>`:"";
+  main.innerHTML=chips+form+(reqs.map(r=>`<div class="card"><div><span class="ty">${t("ty_"+r.type)}</span>${ttl(r)} <span class="st ${r.status}">${stx(r)}</span>${r.priority==="urgent"?` <span class="st rejected">${t("urgent")}</span>`:""}</div>
+  <div class="mut">${esc(r.houseName||t("allH"))}</div>
+  ${r.note?`<div>${esc(r.note)}</div>`:""}<div class="mut">${esc(r.by||"")} · ${fmt(r.ts)}</div>
+  ${r.reply?`<div class="mut">${t("reply")}: ${esc(r.reply)}</div>`:""}${btns(r)}</div>`).join("")||`<p class="mut">${t("noReq")}</p>`);
+  main.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{rtype=b.dataset.t;feedView(farmId)});
+  const rt=$("#rt");
+  if(rt){
+    const sync=()=>{
+      const k=rt.value,m=k==="maint";
+      $("#ri").hidden=k!=="med";$("#rd").hidden=!m;$("#rp").hidden=!m;$("#rqr").hidden=m;
+      if(!m)$("#ru").innerHTML=UNITS[k].map(u=>`<option value="${u}">${t(u)}</option>`).join("");
+    };
+    rt.onchange=sync;sync();
+    $("#rs").onclick=async()=>{
+      const k=rt.value,hid=$("#rh").value,h=houses.find(x=>x.id===hid);
+      const d={type:k,houseId:hid,houseName:h?h.name:"",note:$("#rn").value.trim(),status:"pending",by:who(),createdBy:me.uid,ts:Date.now()};
+      if(k==="maint"){d.desc=$("#rd").value.trim();d.priority=$("#rp").value;if(!d.desc)return alert(t("badDesc"))}
+      else{
+        const q=Number($("#rq").value);if(!(q>0))return alert(t("badQty"));
+        d.qty=q;d.unit=$("#ru").value;
+        if(k==="med"){d.item=$("#ri").value.trim();if(!d.item)return alert(t("badItem"))}
+      }
+      await addDoc(collection(db,"farms",farmId,"feedRequests"),d);
+      feedView(farmId);
+    };
+  }
+  main.querySelectorAll("[data-a]").forEach(b=>b.onclick=async()=>{
+    const a=b.dataset.a,reply=a==="rejected"?(prompt(t("reason"))||""):"";
+    await updateDoc(doc(db,"farms",farmId,"feedRequests",b.dataset.i),{status:a,reply,decidedBy:who(),decidedAt:Date.now()});
+    feedView(farmId);
+  });
+}
+
+async function notesView(farmId){
+  cur=()=>notesView(farmId);head("notes",()=>housesView(farmId));markSeen(farmId,"notes");
+  const isM=me.role==="manager";
+  const ns=await getDocs(query(collection(db,"farms",farmId,"notes"),orderBy("ts","desc"),limit(50)));
+  main.innerHTML=`<div class="card"><h2>${t("newNote")}</h2><textarea id="nt" rows="3" maxlength="1000" placeholder="${t("ntext")}"></textarea><button class="btn" id="np">${t("post")}</button></div>`+
+  (ns.docs.map(d=>{const x=d.data(),m=x.role==="manager";
+    return `<div class="card${m?" mg":""}"><div class="mut"><b>${m?t("mgr"):t("sup")}</b> · ${esc(x.by||"")} · ${fmt(x.ts)}</div><div style="white-space:pre-wrap">${esc(x.text)}</div>${isM?`<button class="btn alt" data-x="${d.id}" style="margin-top:8px">${t("del")}</button>`:""}</div>`}).join("")||`<p class="mut">${t("noNotes")}</p>`);
+  $("#np").onclick=async()=>{
+    const v=$("#nt").value.trim();if(!v)return;
+    await addDoc(collection(db,"farms",farmId,"notes"),{text:v,role:isM?"manager":"farm_user",by:who(),authorUid:me.uid,ts:Date.now()});
+    notesView(farmId);
+  };
+  main.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{
+    if(!confirm(t("sure")))return;
+    await deleteDoc(doc(db,"farms",farmId,"notes",b.dataset.x));notesView(farmId);
+  });
+}
+
+/* ---------- إشعارات داخل التطبيق ---------- */
+let unsubs=[];
+function stopLive(){unsubs.forEach(f=>f());unsubs=[]}
+const lsGet=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const sk=(f,k)=>`seen:${me.uid}:${f}:${k}`;
+const seen=(f,k)=>{const v=lsGet(sk(f,k));if(v)return Number(v);lsSet(sk(f,k),Date.now());return Date.now()};
+const markSeen=(f,k)=>lsSet(sk(f,k),Date.now());
+const badge=n=>n>0?`<span class="bd">${n>9?"9+":n}</span>`:"";
+function toast(msg){
+  let el=$("#toast");if(!el){el=document.createElement("div");el.id="toast";document.body.appendChild(el)}
+  el.textContent=msg;el.className="on";
+  if(navigator.vibrate)navigator.vibrate(150);
+  clearTimeout(el._t);el._t=setTimeout(()=>{el.className=""},5000);
+}
+const fresh=ts=>Date.now()-(ts||0)<120000;
+
+function watchFarm(farmId){
+  const isM=me.role==="manager";let reqs=[],notes=[];
+  const paint=()=>{
+    const sr=seen(farmId,"req"),sn=seen(farmId,"notes");
+    const nr=isM?reqs.filter(r=>r.status==="pending").length:reqs.filter(r=>r.createdBy===me.uid&&r.status!=="pending"&&(r.decidedAt||0)>sr).length;
+    const nn=notes.filter(x=>x.authorUid!==me.uid&&x.ts>sn).length;
+    const a=$("#nf"),b=$("#nn");
+    if(a)a.innerHTML=t("feedReq")+badge(nr);
+    if(b)b.innerHTML=t("notes")+badge(nn);
+  };
+  unsubs.push(onSnapshot(query(collection(db,"farms",farmId,"feedRequests"),orderBy("ts","desc"),limit(20)),s=>{
+    reqs=s.docs.map(d=>({id:d.id,...d.data()}));
+    s.docChanges().forEach(c=>{
+      if(c.doc.metadata.hasPendingWrites)return;
+      const x=c.doc.data();
+      if(isM&&c.type==="added"&&fresh(x.ts))toast(t("newReq")+": "+t("ty_"+(x.type||"feed")));
+      if(!isM&&c.type==="modified"&&x.createdBy===me.uid&&fresh(x.decidedAt))toast(t("nDec")+": "+t("st_"+x.status));
+    });
+    paint();
+  },()=>{}));
+  unsubs.push(onSnapshot(query(collection(db,"farms",farmId,"notes"),orderBy("ts","desc"),limit(20)),s=>{
+    notes=s.docs.map(d=>d.data());
+    s.docChanges().forEach(c=>{
+      const x=c.doc.data();
+      if(c.type==="added"&&!c.doc.metadata.hasPendingWrites&&x.authorUid!==me.uid&&fresh(x.ts))toast(t("newNote"));
+    });
+    paint();
+  },()=>{}));
+}
+
+function watchFarms(farms){
+  farms.forEach(f=>{
+    unsubs.push(onSnapshot(query(collection(db,"farms",f.id,"feedRequests"),where("status","==","pending")),s=>{
+      const el=document.querySelector(`[data-f="${f.id}"]`);
+      if(el)el.innerHTML=esc(f.name)+badge(s.size);
+      s.docChanges().forEach(c=>{
+        const x=c.doc.data();
+        if(c.type==="added"&&!c.doc.metadata.hasPendingWrites&&fresh(x.ts))toast(f.name+" · "+t("newReq")+": "+t("ty_"+(x.type||"feed")));
+      });
+    },()=>{}));
+  });
+}
+
+/* ---------- إدارة المستخدمين (للمدير) ---------- */
+async function usersView(){
+  cur=usersView;head("users",farmsView);
+  const [us,fs2]=await Promise.all([getDocs(collection(db,"users")),getDocs(collection(db,"farms"))]);
+  const farms=fs2.docs.map(d=>({id:d.id,name:d.data().name}));
+  const farmName=id=>(farms.find(f=>f.id===id)||{}).name||"—";
+  const list=us.docs.map(d=>({id:d.id,...d.data()})).filter(u=>u.role!=="manager");
+  main.innerHTML=list.map(u=>`<div class="card"><div><b dir="ltr">${esc(u.email||u.id)}</b>${u.disabled?` <span class="st rejected">${t("off")}</span>`:""}</div>
+  <div class="mut">${esc(farmName(u.farmId))}</div>
+  <select data-fm="${u.id}">${farms.map(f=>`<option value="${f.id}"${f.id===u.farmId?" selected":""}>${esc(f.name)}</option>`).join("")}</select>
+  <div class="row"><button class="btn alt" data-tg="${u.id}" data-v="${u.disabled?0:1}">${u.disabled?t("enable"):t("disable")}</button><button class="btn alt" data-rs="${esc(u.email||"")}">${t("resetPw")}</button></div></div>`).join("")||`<p class="mut">${t("noUsers")}</p>`;
+  main.querySelectorAll("[data-fm]").forEach(s=>s.onchange=async()=>{
+    if(!confirm(t("sure")))return usersView();
+    await updateDoc(doc(db,"users",s.dataset.fm),{farmId:s.value});usersView();
+  });
+  main.querySelectorAll("[data-tg]").forEach(b=>b.onclick=async()=>{
+    if(!confirm(t("sure")))return;
+    await updateDoc(doc(db,"users",b.dataset.tg),{disabled:b.dataset.v==="1"});usersView();
+  });
+  main.querySelectorAll("[data-rs]").forEach(b=>b.onclick=async()=>{
+    const e=b.dataset.rs;if(!e)return;
+    try{await sendPasswordResetEmail(auth,e);alert(t("resetSent"))}catch(x){alert(t("fail")+x.code)}
+  });
 }
 </script>
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))</script>
