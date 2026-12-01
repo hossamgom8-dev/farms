@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2f5d50"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>سجل المزارع</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceff0;--card:#fff;--tx:#1b2a26;--mut:#68766f;--bd:#d5dcd8;--pr:#2f5d50;--dead:#a63d2f;--feed:#9a6b00}
+@media(prefers-color-scheme:dark){:root{--bg:#121816;--card:#1b2420;--tx:#e6eeea;--mut:#93a39b;--bd:#2c3833;--pr:#7fc4ae;--dead:#ef8a7b;--feed:#e0b84d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Tajawal,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--pr);color:#fff;position:sticky;top:0}
+header h1{font-size:18px;margin:0;flex:1}
+header button{background:#ffffff26;color:#fff;border:0;padding:6px 12px;border-radius:6px;font:inherit}
+main{padding:14px;max-width:760px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px}
+.item{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:8px;font:inherit;color:var(--tx)}
+input,select{width:100%;padding:10px;margin:4px 0 8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.btn{background:var(--pr);color:#fff;border:0;padding:10px 16px;border-radius:8px;font:inherit;font-weight:700}
+.btn.alt{background:none;color:var(--pr);border:1px solid var(--pr)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+h2{font-size:17px;margin:4px 0 10px}
+.sum{display:flex;gap:10px}.sum div{flex:1;padding:10px;border-radius:8px;background:var(--bg)}
+.sum b{display:block;font-size:22px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:center}
+th,td{padding:7px 6px;border-bottom:1px solid var(--bd);white-space:nowrap}
+th.d{color:var(--dead)}th.f{color:var(--feed)}th.g{border-bottom:0}
+td.c{font-weight:700}tr[data-d]{cursor:pointer}
+.err{color:var(--dead);min-height:22px;font-size:14px}.mut{color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header><button id="back" hidden></button><h1 id="title"></h1><button id="lg"></button><button id="out" hidden></button></header>
+<main id="main"></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc as _sd,addDoc as _ad,collection,getDocs as _gd,getDocsFromCache} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const cfg={apiKey:"AIzaSyCEl2-1jF5_QHZte4RnZdN3cOWEXouvuD0",authDomain:"farms-a8a78.firebaseapp.com",projectId:"farms-a8a78",storageBucket:"farms-a8a78.firebasestorage.app",messagingSenderId:"920207535248",appId:"1:920207535248:web:c4fda34e59fd49d7d37c15"};
+const app=initializeApp(cfg),auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+const fire=p=>Promise.race([p,new Promise(r=>setTimeout(r,1500))]);
+const setDoc=(...a)=>fire(_sd(...a)),addDoc=(...a)=>fire(_ad(...a));
+const getDocs=q=>navigator.onLine?_gd(q):getDocsFromCache(q);
+const $=s=>document.querySelector(s),main=$("#main");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const n=v=>Number(v)||0;
+const T={
+ar:{app:"سجل المزارع",back:"رجوع",out:"خروج",login:"تسجيل الدخول",email:"الإيميل",pass:"كلمة السر",go:"دخول",bad:"الإيميل أو كلمة السر غلط",nolink:"الحساب ده ما مربوط بمزرعة. كلّم المدير.",
+allFarms:"كل المزارع",noFarms:"ما في مزارع. أضف أول مزرعة.",addFarm:"إضافة مزرعة",farmName:"اسم المزرعة",saveFarm:"حفظ المزرعة",
+addUser:"إضافة مستخدم لمزرعة",uEmail:"إيميل المستخدم",uPass:"كلمة سر (6 حروف أو أكتر)",mkUser:"إنشاء المستخدم",fill:"كمّل الإيميل وكلمة السر والمزرعة",made:"تم إنشاء المستخدم",fail:"ما اتعمل: ",
+farm:"المزرعة",noHouses:"ما في عنابر. أضف أول عنبر.",addHouse:"إضافة عنبر",houseEx:"مثلاً: عنبر 1",saveHouse:"حفظ العنبر",
+tM:"إجمالي النفوق",tF:"إجمالي العلف",log:"تسجيل يوم",mAM:"نفوق صباح",mPM:"نفوق مساء",fAM:"علف صباح",fPM:"علف مساء",save:"حفظ اليوم",
+date:"التاريخ",am:"ص",pm:"م",tot:"المجموع",cum:"التراكمي",mort:"النفوق",feed:"العلف",none:"ما في سجلات لسه",tap:"اضغط على أي يوم لتعديله.",rep:"التقرير",p7:"آخر 7 أيام",p30:"آخر 30 يوم",pall:"الكل",img:"حفظ كصورة",shr:"مشاركة",noshare:"المشاركة غير مدعومة هنا، اتحفظت الصورة بدالها",other:"English"},
+en:{app:"Farm Log",back:"Back",out:"Log out",login:"Log in",email:"Email",pass:"Password",go:"Log in",bad:"Wrong email or password",nolink:"This account is not linked to a farm. Contact the manager.",
+allFarms:"All farms",noFarms:"No farms yet. Add the first farm.",addFarm:"Add farm",farmName:"Farm name",saveFarm:"Save farm",
+addUser:"Add user to a farm",uEmail:"User email",uPass:"Password (6+ characters)",mkUser:"Create user",fill:"Fill in email, password and farm",made:"User created",fail:"Failed: ",
+farm:"Farm",noHouses:"No houses yet. Add the first house.",addHouse:"Add house",houseEx:"e.g. House 1",saveHouse:"Save house",
+tM:"Total mortality",tF:"Total feed",log:"Log a day",mAM:"Mortality AM",mPM:"Mortality PM",fAM:"Feed AM",fPM:"Feed PM",save:"Save day",
+date:"Date",am:"AM",pm:"PM",tot:"Total",cum:"Cumulative",mort:"Mortality",feed:"Feed",none:"No records yet",tap:"Tap any day to edit it.",rep:"Report",p7:"Last 7 days",p30:"Last 30 days",pall:"All",img:"Save as image",shr:"Share",noshare:"Sharing is not supported here; the image was saved instead",other:"عربي"}
+};
+let lang="ar";try{lang=localStorage.getItem("lang")||"ar"}catch{}
+const t=k=>T[lang][k];
+let fname="",me=null,back=null,cur=()=>{},ttl="app";
+
+function head(title,backFn){
+  ttl=title;
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.title=t("app");
+  $("#title").textContent=T[lang][title]||title;
+  back=backFn;$("#back").hidden=!backFn;$("#back").textContent=t("back");
+  $("#out").hidden=!me;$("#out").textContent=t("out");
+  $("#lg").textContent=t("other");
+}
+$("#lg").onclick=()=>{lang=lang==="ar"?"en":"ar";try{localStorage.setItem("lang",lang)}catch{}cur()};
+$("#back").onclick=()=>back&&back();
+$("#out").onclick=()=>signOut(auth);
+
+/* ---------- الدخول ---------- */
+function loginView(msg){
+  me=null;cur=()=>loginView();head("app");
+  main.innerHTML=`<div class="card"><h2>${t("login")}</h2>
+  <input id="em" type="email" placeholder="${t("email")}" autocomplete="username" dir="ltr">
+  <input id="pw" type="password" placeholder="${t("pass")}" autocomplete="current-password" dir="ltr">
+  <div class="err" id="err">${msg?t(msg):""}</div><button class="btn" id="go">${t("go")}</button></div>`;
+  $("#go").onclick=async()=>{
+    try{await signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value)}
+    catch{$("#err").textContent=t("bad")}
+  };
+}
+onAuthStateChanged(auth,async u=>{
+  if(!u)return loginView();
+  const s=await getDoc(doc(db,"users",u.uid));
+  if(!s.exists()){await signOut(auth);loginView("nolink");return}
+  me={uid:u.uid,...s.data()};
+  me.role==="manager"?farmsView():housesView(me.farmId);
+});
+
+/* ---------- المزارع (للمدير) ---------- */
+async function farmsView(){
+  cur=farmsView;head("allFarms");
+  const fs=await getDocs(collection(db,"farms"));
+  const farms=fs.docs.map(d=>({id:d.id,name:d.data().name}));
+  main.innerHTML=(farms.map(f=>`<button class="item" data-f="${f.id}">${esc(f.name)}</button>`).join("")||`<p class="mut">${t("noFarms")}</p>`)+
+  `<div class="card"><h2>${t("addFarm")}</h2><input id="fn" placeholder="${t("farmName")}"><button class="btn" id="af">${t("saveFarm")}</button></div>
+  <div class="card"><h2>${t("addUser")}</h2>
+  <input id="ue" type="email" dir="ltr" placeholder="${t("uEmail")}"><input id="up" type="text" dir="ltr" placeholder="${t("uPass")}">
+  <select id="uf">${farms.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join("")}</select>
+  <div class="err" id="err"></div><button class="btn" id="au">${t("mkUser")}</button></div>`;
+  main.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>housesView(b.dataset.f));
+  $("#af").onclick=async()=>{const v=$("#fn").value.trim();if(!v)return;await addDoc(collection(db,"farms"),{name:v});farmsView()};
+  $("#au").onclick=async()=>{
+    const e=$("#ue").value.trim(),p=$("#up").value,f=$("#uf").value;
+    if(!e||p.length<6||!f)return $("#err").textContent=t("fill");
+    try{
+      const a2=getAuth(initializeApp(cfg,"second"+Date.now()));
+      const r=await createUserWithEmailAndPassword(a2,e,p);
+      await setDoc(doc(db,"users",r.user.uid),{role:"farm_user",farmId:f,email:e});
+      await signOut(a2);$("#err").textContent="";alert(t("made"));
+    }catch(x){$("#err").textContent=t("fail")+x.code}
+  };
+}
+
+/* ---------- العنابر ---------- */
+async function housesView(farmId){
+  const fd=await getDoc(doc(db,"farms",farmId));
+  const isM=me.role==="manager";fname=fd.exists()?fd.data().name:"";
+  cur=()=>housesView(farmId);head(fd.exists()?fd.data().name:"farm",isM?farmsView:null);
+  const hs=await getDocs(collection(db,"farms",farmId,"houses"));
+  const houses=hs.docs.map(d=>({id:d.id,name:d.data().name})).sort((a,b)=>a.name.localeCompare(b.name,lang,{numeric:true}));
+  main.innerHTML=(houses.map(h=>`<button class="item" data-h="${h.id}">${esc(h.name)}</button>`).join("")||`<p class="mut">${t("noHouses")}</p>`)+
+  `<div class="card"><h2>${t("addHouse")}</h2><input id="hn" placeholder="${t("houseEx")}"><button class="btn" id="ah">${t("saveHouse")}</button></div>`;
+  main.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>houseView(farmId,b.dataset.h,houses.find(h=>h.id===b.dataset.h).name));
+  $("#ah").onclick=async()=>{const v=$("#hn").value.trim();if(!v)return;await addDoc(collection(db,"farms",farmId,"houses"),{name:v});housesView(farmId)};
+}
+
+/* ---------- السجل اليومي ---------- */
+async function houseView(farmId,hid,hname){
+  cur=()=>houseView(farmId,hid,hname);head(hname,()=>housesView(farmId));
+  const rs=await getDocs(collection(db,"farms",farmId,"houses",hid,"records"));
+  const recs=rs.docs.map(d=>({d:d.id,...d.data()})).sort((a,b)=>a.d<b.d?-1:1);
+  let cm=0,cf=0;
+  const rows=recs.map(r=>{
+    const tm=n(r.mM)+n(r.mE),tf=n(r.fM)+n(r.fE);cm+=tm;cf+=tf;
+    return {...r,tm,tf,cm,cf};
+  });
+  const today=new Date().toISOString().slice(0,10);
+  main.innerHTML=`<div class="sum"><div><span class="mut">${t("tM")}</span><b style="color:var(--dead)">${cm}</b></div><div><span class="mut">${t("tF")}</span><b style="color:var(--feed)">${cf}</b></div></div>
+  <div class="card" style="margin-top:12px"><h2>${t("log")}</h2>
+  <input id="dt" type="date" value="${today}">
+  <div class="row"><div><label class="mut">${t("mAM")}</label><input id="mM" type="number" min="0" inputmode="numeric"></div><div><label class="mut">${t("mPM")}</label><input id="mE" type="number" min="0" inputmode="numeric"></div>
+  <div><label class="mut">${t("fAM")}</label><input id="fM" type="number" min="0" inputmode="numeric"></div><div><label class="mut">${t("fPM")}</label><input id="fE" type="number" min="0" inputmode="numeric"></div></div>
+  <button class="btn" id="sv">${t("save")}</button></div>
+  <div class="card"><h2>${t("rep")}</h2><select id="per"><option value="7">${t("p7")}</option><option value="30">${t("p30")}</option><option value="all">${t("pall")}</option></select><div class="row"><button class="btn" id="si">${t("img")}</button><button class="btn alt" id="sh">${t("shr")}</button></div></div>
+  <div class="card wrap"><table><tr><th class="g"></th><th class="d g" colspan="4">${t("mort")}</th><th class="f g" colspan="4">${t("feed")}</th></tr><tr><th>${t("date")}</th><th class="d">${t("am")}</th><th class="d">${t("pm")}</th><th class="d">${t("tot")}</th><th class="d">${t("cum")}</th><th class="f">${t("am")}</th><th class="f">${t("pm")}</th><th class="f">${t("tot")}</th><th class="f">${t("cum")}</th></tr>
+  ${rows.map(r=>`<tr data-d="${r.d}"><td>${r.d}</td><td>${n(r.mM)}</td><td>${n(r.mE)}</td><td>${r.tm}</td><td class="c">${r.cm}</td><td>${n(r.fM)}</td><td>${n(r.fE)}</td><td>${r.tf}</td><td class="c">${r.cf}</td></tr>`).join("")||`<tr><td colspan="9" class="mut">${t("none")}</td></tr>`}</table>
+  <p class="mut">${t("tap")}</p></div>`;
+  $("#si").onclick=()=>report(rows,hname,false);$("#sh").onclick=()=>report(rows,hname,true);
+  main.querySelectorAll("tr[data-d]").forEach(tr=>tr.onclick=()=>{
+    const r=recs.find(x=>x.d===tr.dataset.d);
+    $("#dt").value=r.d;["mM","mE","fM","fE"].forEach(k=>$("#"+k).value=n(r[k]));scrollTo(0,0);
+  });
+  $("#sv").onclick=async()=>{
+    const d=$("#dt").value;if(!d)return;
+    await setDoc(doc(db,"farms",farmId,"houses",hid,"records",d),{mM:n($("#mM").value),mE:n($("#mE").value),fM:n($("#fM").value),fE:n($("#fE").value)});
+    houseView(farmId,hid,hname);
+  };
+}
+
+/* ---------- التقرير كصورة ---------- */
+async function report(rows,hname,share){
+  if(!rows.length)return alert(t("none"));
+  const k=$("#per").value,last=rows[rows.length-1];let list=rows;
+  if(k!=="all"){const c=new Date(last.d);c.setDate(c.getDate()-(Number(k)-1));const cs=c.toISOString().slice(0,10);list=rows.filter(r=>r.d>=cs)}
+  const sum=f=>list.reduce((a,r)=>a+r[f],0);
+  const el=document.createElement("div");
+  el.style.cssText="position:fixed;left:-9999px;top:0;width:720px;padding:24px;background:#fff;color:#1b2a26;font-family:Tajawal,system-ui,sans-serif;direction:"+(lang==="ar"?"rtl":"ltr");
+  const td="border-bottom:1px solid #d5dcd8;padding:6px 4px;text-align:center;font-size:15px";
+  const th=(x,c,sp)=>`<th ${sp?`colspan="${sp}"`:""} style="padding:6px 4px;color:${c};font-size:15px">${x}</th>`;
+  const box=(l,v,c)=>`<div style="flex:1;background:#eceff0;border-radius:8px;padding:10px"><div style="font-size:13px;color:#68766f">${l}</div><b style="font-size:24px;color:${c}">${v}</b></div>`;
+  el.innerHTML=`<div style="background:#2f5d50;color:#fff;padding:14px 18px;border-radius:10px"><div style="font-size:24px;font-weight:700">${esc(fname)} — ${esc(hname)}</div><div style="font-size:15px;opacity:.85">${list[0].d} → ${list[list.length-1].d}</div></div>
+  <div style="display:flex;gap:10px;margin:14px 0">${box(t("tM"),sum("tm"),"#a63d2f")}${box(t("tF"),sum("tf"),"#9a6b00")}${box(t("cum")+" · "+t("mort"),last.cm,"#a63d2f")}${box(t("cum")+" · "+t("feed"),last.cf,"#9a6b00")}</div>
+  <table style="border-collapse:collapse;width:100%"><tr>${th("","#000")}${th(t("mort"),"#a63d2f",4)}${th(t("feed"),"#9a6b00",4)}</tr>
+  <tr>${th(t("date"),"#1b2a26")}${[t("am"),t("pm"),t("tot"),t("cum")].map(x=>th(x,"#a63d2f")).join("")}${[t("am"),t("pm"),t("tot"),t("cum")].map(x=>th(x,"#9a6b00")).join("")}</tr>
+  ${list.map(r=>`<tr>${[r.d,n(r.mM),n(r.mE),r.tm,r.cm,n(r.fM),n(r.fE),r.tf,r.cf].map((v,i)=>`<td style="${td}${i===4||i===8?";font-weight:700":""}">${v}</td>`).join("")}</tr>`).join("")}</table>`;
+  document.body.appendChild(el);
+  try{
+    await document.fonts.ready;
+    const cv=await html2canvas(el,{scale:2,backgroundColor:"#ffffff"});
+    const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
+    const name=(hname+"-"+last.d+".png").replace(/[^\w\u0600-\u06FF.-]+/g,"_");
+    const f=new File([blob],name,{type:"image/png"});
+    if(share&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:hname})}
+    else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);if(share)alert(t("noshare"))}
+  }catch(e){if(e.name!=="AbortError")alert(t("fail")+e.message)}
+  finally{el.remove()}
+}
+</script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))</script>
+</body>
+</html>
