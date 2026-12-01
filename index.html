@@ -30,7 +30,7 @@ th,td{padding:7px 6px;border-bottom:1px solid var(--bd);white-space:nowrap}
 th.d{color:var(--dead)}th.f{color:var(--feed)}th.g{border-bottom:0}
 td.c{font-weight:700}tr[data-d]{cursor:pointer}
 .err{color:var(--dead);min-height:22px;font-size:14px}.mut{color:var(--mut);font-size:14px}
-.bd{background:var(--dead);color:#fff;border-radius:10px;padding:1px 8px;font-size:13px;margin-inline-start:8px}.mg{border-inline-start:4px solid var(--pr)}.st{font-size:13px;padding:2px 8px;border-radius:10px;background:var(--bg);margin-inline-start:6px}.st.pending{color:var(--feed)}.st.approved,.st.delivered{color:var(--pr)}.st.rejected{color:var(--dead)}[hidden]{display:none!important}.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}.chip{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:16px;padding:6px 14px;font:inherit}.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}.ty{font-size:13px;color:var(--pr);font-weight:700;margin-inline-end:6px}#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,40px);background:var(--pr);color:#fff;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90%;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}.hot{color:var(--dead);font-weight:700}small{font-size:11px}</style>
+.bd{background:var(--dead);color:#fff;border-radius:10px;padding:1px 8px;font-size:13px;margin-inline-start:8px}.mg{border-inline-start:4px solid var(--pr)}.st{font-size:13px;padding:2px 8px;border-radius:10px;background:var(--bg);margin-inline-start:6px}.st.pending{color:var(--feed)}.st.approved,.st.delivered{color:var(--pr)}.st.rejected{color:var(--dead)}[hidden]{display:none!important}.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}.chip{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:16px;padding:6px 14px;font:inherit}.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}.ty{font-size:13px;color:var(--pr);font-weight:700;margin-inline-end:6px}#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,40px);background:var(--pr);color:#fff;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90%;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}.hot{color:var(--dead);font-weight:700}small{font-size:11px}.btn.danger{background:var(--dead);margin-top:18px}.item[data-f]{border:2px solid var(--pr);font-weight:700;font-size:17px}h1.fr{border:2px solid #ffffff99;border-radius:10px;padding:2px 14px;flex:0 1 auto;margin-inline-end:auto}</style>
 </head>
 <body>
 <header><button id="back" hidden></button><h1 id="title"></h1><button id="lg"></button><button id="out" hidden></button></header>
@@ -56,13 +56,13 @@ allFarms:"كل المزارع",noFarms:"ما في مزارع. أضف أول مز
 addUser:"إضافة مستخدم لمزرعة",uEmail:"إيميل المستخدم",uPass:"كلمة سر (6 حروف أو أكتر)",mkUser:"إنشاء المستخدم",fill:"كمّل الإيميل وكلمة السر والمزرعة",made:"تم إنشاء المستخدم",fail:"ما اتعمل: ",
 farm:"المزرعة",noHouses:"ما في عنابر. أضف أول عنبر.",addHouse:"إضافة عنبر",houseEx:"مثلاً: عنبر 1",saveHouse:"حفظ العنبر",
 tM:"إجمالي النفوق",tF:"إجمالي العلف",log:"تسجيل يوم",mAM:"نفوق صباح",mPM:"نفوق مساء",fAM:"علف صباح",fPM:"علف مساء",save:"حفظ اليوم",
-date:"التاريخ",am:"ص",pm:"م",tot:"المجموع",cum:"التراكمي",mort:"النفوق",feed:"العلف",none:"ما في سجلات لسه",tap:"اضغط على أي يوم لتعديله.",rep:"التقرير",p7:"آخر 7 أيام",p30:"آخر 30 يوم",pall:"الكل",img:"حفظ كصورة",shr:"مشاركة",noshare:"المشاركة غير مدعومة هنا، اتحفظت الصورة بدالها",feedReq:"الطلبات",notes:"الملاحظات",newReq:"طلب جديد",allH:"كل العنابر / عام",qty:"الكمية",bag:"شوال",kg:"كيلو",rnote:"ملاحظة (اختياري)",send:"إرسال الطلب",noReq:"ما في طلبات",st_pending:"قيد الانتظار",st_approved:"تمت الموافقة",st_rejected:"مرفوض",st_delivered:"تم التسليم",approve:"موافقة",reject:"رفض",deliver:"تم التسليم",reason:"سبب الرفض (اختياري)",reply:"رد الإدارة",badQty:"اكتب كمية صحيحة",newNote:"ملاحظة جديدة",ntext:"اكتب الملاحظة...",post:"نشر",noNotes:"ما في ملاحظات",mgr:"الإدارة",sup:"مشرف",del:"حذف",sure:"متأكد؟",allT:"الكل",ty_feed:"علف",ty_maint:"صيانة",ty_med:"أدوية",ty_saw:"نشارة",itemName:"اسم الدواء",desc:"وصف المشكلة أو المطلوب",normal:"عادي",urgent:"عاجل",box:"علبة",bottle:"زجاجة",truck:"نقلة",st_done:"تم التنفيذ",done:"تم التنفيذ",badDesc:"اكتب وصف الصيانة",badItem:"اكتب اسم الدواء",nDec:"تحديث على طلبك",users:"المستخدمون",off:"موقوف",enable:"تفعيل",disable:"إيقاف",resetPw:"إعادة تعيين كلمة السر",resetSent:"اتبعتت رسالة إعادة التعيين للإيميل",noUsers:"ما في مستخدمين",disabledMsg:"الحساب ده موقوف. كلّم المدير.",flock:"القطيع",chicks:"عدد الكتاكيت",age:"عمر القطيع (يوم)",mortPct:"نسبة النفوق التراكمي",left:"المتبقي",saveFlock:"حفظ بيانات القطيع",badFlock:"اكتب عدد الكتاكيت وتاريخ الاستلام",other:"English"},
+date:"التاريخ",am:"ص",pm:"م",tot:"المجموع",cum:"التراكمي",mort:"النفوق",feed:"العلف",none:"ما في سجلات لسه",tap:"اضغط على أي يوم لتعديله.",rep:"التقرير",p7:"آخر 7 أيام",p30:"آخر 30 يوم",pall:"الكل",img:"حفظ كصورة",shr:"مشاركة",noshare:"المشاركة غير مدعومة هنا، اتحفظت الصورة بدالها",feedReq:"الطلبات",notes:"الملاحظات",newReq:"طلب جديد",allH:"كل العنابر / عام",qty:"الكمية",bag:"شوال",kg:"كيلو",rnote:"ملاحظة (اختياري)",send:"إرسال الطلب",noReq:"ما في طلبات",st_pending:"قيد الانتظار",st_approved:"تمت الموافقة",st_rejected:"مرفوض",st_delivered:"تم التسليم",approve:"موافقة",reject:"رفض",deliver:"تم التسليم",reason:"سبب الرفض (اختياري)",reply:"رد الإدارة",badQty:"اكتب كمية صحيحة",newNote:"ملاحظة جديدة",ntext:"اكتب الملاحظة...",post:"نشر",noNotes:"ما في ملاحظات",mgr:"الإدارة",sup:"مشرف",del:"حذف",sure:"متأكد؟",allT:"الكل",ty_feed:"علف",ty_maint:"صيانة",ty_med:"أدوية",ty_saw:"نشارة",itemName:"اسم الدواء",desc:"وصف المشكلة أو المطلوب",normal:"عادي",urgent:"عاجل",box:"علبة",bottle:"زجاجة",truck:"نقلة",st_done:"تم التنفيذ",done:"تم التنفيذ",badDesc:"اكتب وصف الصيانة",badItem:"اكتب اسم الدواء",nDec:"تحديث على طلبك",users:"المستخدمون",off:"موقوف",enable:"تفعيل",disable:"إيقاف",resetPw:"إعادة تعيين كلمة السر",resetSent:"اتبعتت رسالة إعادة التعيين للإيميل",noUsers:"ما في مستخدمين",disabledMsg:"الحساب ده موقوف. كلّم المدير.",flock:"القطيع",chicks:"عدد الكتاكيت",age:"عمر القطيع (يوم)",mortPct:"نسبة النفوق التراكمي",left:"المتبقي",saveFlock:"حفظ بيانات القطيع",badFlock:"اكتب عدد الكتاكيت وتاريخ الاستلام",delFarm:"حذف المزرعة",typeName:"للتأكيد اكتب اسم المزرعة بالظبط:",farmHasUsers:"في مستخدمين مربوطين بالمزرعة دي. انقلهم لمزرعة تانية من شاشة المستخدمين أولاً",needNet:"الحذف محتاج إنترنت",deleted:"اتحذفت المزرعة",other:"English"},
 en:{app:"Farm Log",back:"Back",out:"Log out",login:"Log in",email:"Email",pass:"Password",go:"Log in",bad:"Wrong email or password",nolink:"This account is not linked to a farm. Contact the manager.",
 allFarms:"All farms",noFarms:"No farms yet. Add the first farm.",addFarm:"Add farm",farmName:"Farm name",saveFarm:"Save farm",
 addUser:"Add user to a farm",uEmail:"User email",uPass:"Password (6+ characters)",mkUser:"Create user",fill:"Fill in email, password and farm",made:"User created",fail:"Failed: ",
 farm:"Farm",noHouses:"No houses yet. Add the first house.",addHouse:"Add house",houseEx:"e.g. House 1",saveHouse:"Save house",
 tM:"Total mortality",tF:"Total feed",log:"Log a day",mAM:"Mortality AM",mPM:"Mortality PM",fAM:"Feed AM",fPM:"Feed PM",save:"Save day",
-date:"Date",am:"AM",pm:"PM",tot:"Total",cum:"Cumulative",mort:"Mortality",feed:"Feed",none:"No records yet",tap:"Tap any day to edit it.",rep:"Report",p7:"Last 7 days",p30:"Last 30 days",pall:"All",img:"Save as image",shr:"Share",noshare:"Sharing is not supported here; the image was saved instead",feedReq:"Requests",notes:"Notes",newReq:"New request",allH:"All houses / general",qty:"Quantity",bag:"Bags",kg:"Kg",rnote:"Note (optional)",send:"Send request",noReq:"No requests",st_pending:"Pending",st_approved:"Approved",st_rejected:"Rejected",st_delivered:"Delivered",approve:"Approve",reject:"Reject",deliver:"Mark delivered",reason:"Reason for rejection (optional)",reply:"Management reply",badQty:"Enter a valid quantity",newNote:"New note",ntext:"Write a note...",post:"Post",noNotes:"No notes",mgr:"Management",sup:"Supervisor",del:"Delete",sure:"Are you sure?",allT:"All",ty_feed:"Feed",ty_maint:"Maintenance",ty_med:"Medicine",ty_saw:"Sawdust",itemName:"Medicine name",desc:"Describe the problem or need",normal:"Normal",urgent:"Urgent",box:"Boxes",bottle:"Bottles",truck:"Truckloads",st_done:"Done",done:"Mark done",badDesc:"Describe the maintenance issue",badItem:"Enter the medicine name",nDec:"Update on your request",users:"Users",off:"Disabled",enable:"Enable",disable:"Disable",resetPw:"Reset password",resetSent:"Password reset email sent",noUsers:"No users",disabledMsg:"This account is disabled. Contact the manager.",flock:"Flock",chicks:"Chicks placed",age:"Flock age (days)",mortPct:"Cumulative mortality",left:"Remaining",saveFlock:"Save flock info",badFlock:"Enter chick count and placement date",other:"عربي"}
+date:"Date",am:"AM",pm:"PM",tot:"Total",cum:"Cumulative",mort:"Mortality",feed:"Feed",none:"No records yet",tap:"Tap any day to edit it.",rep:"Report",p7:"Last 7 days",p30:"Last 30 days",pall:"All",img:"Save as image",shr:"Share",noshare:"Sharing is not supported here; the image was saved instead",feedReq:"Requests",notes:"Notes",newReq:"New request",allH:"All houses / general",qty:"Quantity",bag:"Bags",kg:"Kg",rnote:"Note (optional)",send:"Send request",noReq:"No requests",st_pending:"Pending",st_approved:"Approved",st_rejected:"Rejected",st_delivered:"Delivered",approve:"Approve",reject:"Reject",deliver:"Mark delivered",reason:"Reason for rejection (optional)",reply:"Management reply",badQty:"Enter a valid quantity",newNote:"New note",ntext:"Write a note...",post:"Post",noNotes:"No notes",mgr:"Management",sup:"Supervisor",del:"Delete",sure:"Are you sure?",allT:"All",ty_feed:"Feed",ty_maint:"Maintenance",ty_med:"Medicine",ty_saw:"Sawdust",itemName:"Medicine name",desc:"Describe the problem or need",normal:"Normal",urgent:"Urgent",box:"Boxes",bottle:"Bottles",truck:"Truckloads",st_done:"Done",done:"Mark done",badDesc:"Describe the maintenance issue",badItem:"Enter the medicine name",nDec:"Update on your request",users:"Users",off:"Disabled",enable:"Enable",disable:"Disable",resetPw:"Reset password",resetSent:"Password reset email sent",noUsers:"No users",disabledMsg:"This account is disabled. Contact the manager.",flock:"Flock",chicks:"Chicks placed",age:"Flock age (days)",mortPct:"Cumulative mortality",left:"Remaining",saveFlock:"Save flock info",badFlock:"Enter chick count and placement date",delFarm:"Delete farm",typeName:"To confirm, type the farm name exactly:",farmHasUsers:"This farm still has users. Move them to another farm first",needNet:"Deleting needs an internet connection",deleted:"Farm deleted",other:"عربي"}
 };
 let lang="ar";try{lang=localStorage.getItem("lang")||"ar"}catch{}
 const t=k=>T[lang][k];
@@ -72,7 +72,7 @@ function head(title,backFn){stopLive();
   ttl=title;
   document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
   document.title=t("app");
-  $("#title").textContent=T[lang][title]||title;
+  $("#title").textContent=T[lang][title]||title;$("#title").className="";
   back=backFn;$("#back").hidden=!backFn;$("#back").textContent=t("back");
   $("#out").hidden=!me;$("#out").textContent=t("out");
   $("#lg").textContent=t("other");
@@ -131,12 +131,12 @@ async function farmsView(){
 async function housesView(farmId){
   const fd=await getDoc(doc(db,"farms",farmId));
   const isM=me.role==="manager";fname=fd.exists()?fd.data().name:"";
-  cur=()=>housesView(farmId);head(fd.exists()?fd.data().name:"farm",isM?farmsView:null);
+  cur=()=>housesView(farmId);head(fd.exists()?fd.data().name:"farm",isM?farmsView:null);$("#title").className="fr";
   const hs=await getDocs(collection(db,"farms",farmId,"houses"));
   const houses=hs.docs.map(d=>({id:d.id,name:d.data().name})).sort((a,b)=>a.name.localeCompare(b.name,lang,{numeric:true}));
   main.innerHTML=(houses.map(h=>`<button class="item" data-h="${h.id}">${esc(h.name)}</button>`).join("")||`<p class="mut">${t("noHouses")}</p>`)+
   `<div class="card"><h2>${t("addHouse")}</h2><input id="hn" placeholder="${t("houseEx")}"><button class="btn" id="ah">${t("saveHouse")}</button></div>`;
-  main.insertAdjacentHTML("afterbegin",`<div class="row" style="margin-bottom:10px"><button class="btn" id="nf">${t("feedReq")}</button><button class="btn alt" id="nn">${t("notes")}</button></div>`);$("#nf").onclick=()=>feedView(farmId);$("#nn").onclick=()=>notesView(farmId);watchFarm(farmId);main.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>houseView(farmId,b.dataset.h,houses.find(h=>h.id===b.dataset.h).name));
+  main.insertAdjacentHTML("afterbegin",`<div class="row" style="margin-bottom:10px"><button class="btn" id="nf">${t("feedReq")}</button><button class="btn alt" id="nn">${t("notes")}</button></div>`);$("#nf").onclick=()=>feedView(farmId);$("#nn").onclick=()=>notesView(farmId);watchFarm(farmId);if(isM){main.insertAdjacentHTML("beforeend",`<button class="btn danger" id="df">${t("delFarm")}</button>`);$("#df").onclick=()=>deleteFarm({id:farmId,name:fname})}main.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>houseView(farmId,b.dataset.h,houses.find(h=>h.id===b.dataset.h).name));
   $("#ah").onclick=async()=>{const v=$("#hn").value.trim();if(!v)return;await addDoc(collection(db,"farms",farmId,"houses"),{name:v});housesView(farmId)};
 }
 
@@ -363,6 +363,30 @@ async function usersView(){
     const e=b.dataset.rs;if(!e)return;
     try{await sendPasswordResetEmail(auth,e);alert(t("resetSent"))}catch(x){alert(t("fail")+x.code)}
   });
+}
+
+/* ---------- حذف مزرعة ---------- */
+async function deleteFarm(f){
+  if(!navigator.onLine)return alert(t("needNet"));
+  const us=await _gd(query(collection(db,"users"),where("farmId","==",f.id)));
+  const act=us.docs.filter(d=>!d.data().disabled).length;
+  if(act)return alert(t("farmHasUsers")+" ("+act+")");
+  const v=prompt(t("typeName")+" "+f.name);
+  if(v===null||v.trim()!==String(f.name).trim())return;
+  try{
+    const hs=await _gd(collection(db,"farms",f.id,"houses"));
+    for(const h of hs.docs){
+      const rs=await _gd(collection(h.ref,"records"));
+      for(const r of rs.docs)await _dd(r.ref);
+      await _dd(h.ref);
+    }
+    for(const sub of ["feedRequests","notes"]){
+      const q=await _gd(collection(db,"farms",f.id,sub));
+      for(const d of q.docs)await _dd(d.ref);
+    }
+    await _dd(doc(db,"farms",f.id));
+    alert(t("deleted"));farmsView();
+  }catch(e){alert(t("fail")+e.code)}
 }
 </script>
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))</script>
