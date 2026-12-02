@@ -37,6 +37,7 @@ td.c{font-weight:700}tr[data-d]{cursor:pointer}
 <main id="main"></main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,createUserWithEmailAndPassword,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -56,13 +57,13 @@ allFarms:"كل المزارع",noFarms:"ما في مزارع. أضف أول مز
 addUser:"إضافة مستخدم لمزرعة",uEmail:"إيميل المستخدم",uPass:"كلمة سر (6 حروف أو أكتر)",mkUser:"إنشاء المستخدم",fill:"كمّل الإيميل وكلمة السر والمزرعة",made:"تم إنشاء المستخدم",fail:"ما اتعمل: ",
 farm:"المزرعة",noHouses:"ما في عنابر. أضف أول عنبر.",addHouse:"إضافة عنبر",houseEx:"مثلاً: عنبر 1",saveHouse:"حفظ العنبر",
 tM:"إجمالي النفوق",tF:"إجمالي العلف",log:"تسجيل يوم",mAM:"نفوق صباح",mPM:"نفوق مساء",fAM:"علف صباح",fPM:"علف مساء",save:"حفظ اليوم",
-date:"التاريخ",am:"ص",pm:"م",tot:"المجموع",cum:"التراكمي",mort:"النفوق",feed:"العلف",none:"ما في سجلات لسه",tap:"اضغط على أي يوم لتعديله.",rep:"التقرير",p7:"آخر 7 أيام",p30:"آخر 30 يوم",pall:"الكل",img:"حفظ كصورة",shr:"مشاركة",noshare:"المشاركة غير مدعومة هنا، اتحفظت الصورة بدالها",feedReq:"الطلبات",notes:"الملاحظات",newReq:"طلب جديد",allH:"كل العنابر / عام",qty:"الكمية",bag:"شوال",kg:"كيلو",rnote:"ملاحظة (اختياري)",send:"إرسال الطلب",noReq:"ما في طلبات",st_pending:"قيد الانتظار",st_approved:"تمت الموافقة",st_rejected:"مرفوض",st_delivered:"تم التسليم",approve:"موافقة",reject:"رفض",deliver:"تم التسليم",reason:"سبب الرفض (اختياري)",reply:"رد الإدارة",badQty:"اكتب كمية صحيحة",newNote:"ملاحظة جديدة",ntext:"اكتب الملاحظة...",post:"نشر",noNotes:"ما في ملاحظات",mgr:"الإدارة",sup:"مشرف",del:"حذف",sure:"متأكد؟",allT:"الكل",ty_feed:"علف",ty_maint:"صيانة",ty_med:"أدوية",ty_saw:"نشارة",itemName:"اسم الدواء",desc:"وصف المشكلة أو المطلوب",normal:"عادي",urgent:"عاجل",box:"علبة",bottle:"زجاجة",truck:"نقلة",st_done:"تم التنفيذ",done:"تم التنفيذ",badDesc:"اكتب وصف الصيانة",badItem:"اكتب الاسم",nDec:"تحديث على طلبك",users:"المستخدمون",off:"موقوف",enable:"تفعيل",disable:"إيقاف",resetPw:"إعادة تعيين كلمة السر",resetSent:"اتبعتت رسالة إعادة التعيين للإيميل",noUsers:"ما في مستخدمين",disabledMsg:"الحساب ده موقوف. كلّم المدير.",flock:"القطيع",chicks:"عدد الكتاكيت",age:"عمر القطيع (يوم)",mortPct:"نسبة النفوق التراكمي",left:"المتبقي",saveFlock:"حفظ بيانات القطيع",badFlock:"اكتب عدد الكتاكيت وتاريخ الاستلام",delFarm:"حذف المزرعة",typeName:"للتأكيد اكتب اسم المزرعة بالظبط:",farmHasUsers:"في مستخدمين مربوطين بالمزرعة دي. انقلهم لمزرعة تانية من شاشة المستخدمين أولاً",needNet:"الحذف محتاج إنترنت",deleted:"اتحذفت المزرعة",ty_fuel:"وقود",ty_engine:"مكنة ديزل",ty_clean:"نظافة",liter:"لتر",barrel:"برميل",can:"جركانة",pcs:"حبة",k_diesel:"ديزل",k_gasoline:"جازولين",cleanName:"اسم المادة",loading:"تحميل الدجاج",newLoad:"تسجيل تحميل",plate:"رقم العربية",loadCount:"عدد الدجاج المحمّل",driver:"اسم السائق",driverPhone:"رقم السائق",slaughter:"المسلخ",saveLoad:"حفظ التحميل",noLoads:"ما في تحميلات",birds:"دجاجة",loaded:"تم تحميل",badLoad:"اكتب رقم العربية والعنبر والعدد واسم السائق والمسلخ",badDate:"اختار التاريخ",badNum:"اكتب أرقام صحيحة: النفوق عدد صحيح وما في أرقام سالبة",futureDay:"ما بنقدر نسجّل تاريخ مستقبلي",oldDay:"ما بتقدر تعدّل يوم أقدم من يومين. كلّم المدير",bigMort:"نسبة النفوق في اليوم دا عالية (أكتر من 5%). متأكد من الرقم؟",replaceDay:"اليوم دا مسجّل قبل كدا. تستبدلو؟",histBtn:"سجل تعديلات اليوم",noHist:"ما في تعديلات على اليوم دا",other:"English"},
+date:"التاريخ",am:"ص",pm:"م",tot:"المجموع",cum:"التراكمي",mort:"النفوق",feed:"العلف",none:"ما في سجلات لسه",tap:"اضغط على أي يوم لتعديله.",rep:"التقرير",p7:"آخر 7 أيام",p30:"آخر 30 يوم",pall:"الكل",img:"حفظ كصورة",shr:"مشاركة",noshare:"المشاركة غير مدعومة هنا، اتحفظت الصورة بدالها",feedReq:"الطلبات",notes:"الملاحظات",newReq:"طلب جديد",allH:"كل العنابر / عام",qty:"الكمية",bag:"شوال",kg:"كيلو",rnote:"ملاحظة (اختياري)",send:"إرسال الطلب",noReq:"ما في طلبات",st_pending:"قيد الانتظار",st_approved:"تمت الموافقة",st_rejected:"مرفوض",st_delivered:"تم التسليم",approve:"موافقة",reject:"رفض",deliver:"تم التسليم",reason:"سبب الرفض (اختياري)",reply:"رد الإدارة",badQty:"اكتب كمية صحيحة",newNote:"ملاحظة جديدة",ntext:"اكتب الملاحظة...",post:"نشر",noNotes:"ما في ملاحظات",mgr:"الإدارة",sup:"مشرف",del:"حذف",sure:"متأكد؟",allT:"الكل",ty_feed:"علف",ty_maint:"صيانة",ty_med:"أدوية",ty_saw:"نشارة",itemName:"اسم الدواء",desc:"وصف المشكلة أو المطلوب",normal:"عادي",urgent:"عاجل",box:"علبة",bottle:"زجاجة",truck:"نقلة",st_done:"تم التنفيذ",done:"تم التنفيذ",badDesc:"اكتب وصف الصيانة",badItem:"اكتب الاسم",nDec:"تحديث على طلبك",users:"المستخدمون",off:"موقوف",enable:"تفعيل",disable:"إيقاف",resetPw:"إعادة تعيين كلمة السر",resetSent:"اتبعتت رسالة إعادة التعيين للإيميل",noUsers:"ما في مستخدمين",disabledMsg:"الحساب ده موقوف. كلّم المدير.",flock:"القطيع",chicks:"عدد الكتاكيت",age:"عمر القطيع (يوم)",mortPct:"نسبة النفوق التراكمي",left:"المتبقي",saveFlock:"حفظ بيانات القطيع",badFlock:"اكتب عدد الكتاكيت وتاريخ الاستلام",delFarm:"حذف المزرعة",typeName:"للتأكيد اكتب اسم المزرعة بالظبط:",farmHasUsers:"في مستخدمين مربوطين بالمزرعة دي. انقلهم لمزرعة تانية من شاشة المستخدمين أولاً",needNet:"الحذف محتاج إنترنت",deleted:"اتحذفت المزرعة",ty_fuel:"وقود",ty_engine:"مكنة ديزل",ty_clean:"نظافة",liter:"لتر",barrel:"برميل",can:"جركانة",pcs:"حبة",k_diesel:"ديزل",k_gasoline:"جازولين",cleanName:"اسم المادة",loading:"تحميل الدجاج",newLoad:"تسجيل تحميل",plate:"رقم العربية",loadCount:"عدد الدجاج المحمّل",driver:"اسم السائق",driverPhone:"رقم السائق",slaughter:"المسلخ",saveLoad:"حفظ التحميل",noLoads:"ما في تحميلات",birds:"دجاجة",loaded:"تم تحميل",badLoad:"اكتب رقم العربية والعنبر والعدد واسم السائق والمسلخ",badDate:"اختار التاريخ",badNum:"اكتب أرقام صحيحة: النفوق عدد صحيح وما في أرقام سالبة",futureDay:"ما بنقدر نسجّل تاريخ مستقبلي",oldDay:"ما بتقدر تعدّل يوم أقدم من يومين. كلّم المدير",bigMort:"نسبة النفوق في اليوم دا عالية (أكتر من 5%). متأكد من الرقم؟",replaceDay:"اليوم دا مسجّل قبل كدا. تستبدلو؟",histBtn:"سجل تعديلات اليوم",noHist:"ما في تعديلات على اليوم دا",xRec:"السجلات",xHouse:"العنبر",xNo:"م",xBy:"بواسطة",xDetail:"التفاصيل",xStart:"تاريخ الاستلام",xPct:"نفوق %",xRole:"الدور",xText:"النص",xType:"النوع",xUnit:"الوحدة",xStatus:"الحالة",xExport:"تصدير Excel",xAll:"تصدير كل البيانات (Excel)",xBusy:"جاري تجهيز الملف…",xNoLib:"مكتبة Excel ما اتحمّلت. اتأكد من النت وجرّب تاني",other:"English"},
 en:{app:"Farm Log",back:"Back",out:"Log out",login:"Log in",email:"Email",pass:"Password",go:"Log in",bad:"Wrong email or password",nolink:"This account is not linked to a farm. Contact the manager.",
 allFarms:"All farms",noFarms:"No farms yet. Add the first farm.",addFarm:"Add farm",farmName:"Farm name",saveFarm:"Save farm",
 addUser:"Add user to a farm",uEmail:"User email",uPass:"Password (6+ characters)",mkUser:"Create user",fill:"Fill in email, password and farm",made:"User created",fail:"Failed: ",
 farm:"Farm",noHouses:"No houses yet. Add the first house.",addHouse:"Add house",houseEx:"e.g. House 1",saveHouse:"Save house",
 tM:"Total mortality",tF:"Total feed",log:"Log a day",mAM:"Mortality AM",mPM:"Mortality PM",fAM:"Feed AM",fPM:"Feed PM",save:"Save day",
-date:"Date",am:"AM",pm:"PM",tot:"Total",cum:"Cumulative",mort:"Mortality",feed:"Feed",none:"No records yet",tap:"Tap any day to edit it.",rep:"Report",p7:"Last 7 days",p30:"Last 30 days",pall:"All",img:"Save as image",shr:"Share",noshare:"Sharing is not supported here; the image was saved instead",feedReq:"Requests",notes:"Notes",newReq:"New request",allH:"All houses / general",qty:"Quantity",bag:"Bags",kg:"Kg",rnote:"Note (optional)",send:"Send request",noReq:"No requests",st_pending:"Pending",st_approved:"Approved",st_rejected:"Rejected",st_delivered:"Delivered",approve:"Approve",reject:"Reject",deliver:"Mark delivered",reason:"Reason for rejection (optional)",reply:"Management reply",badQty:"Enter a valid quantity",newNote:"New note",ntext:"Write a note...",post:"Post",noNotes:"No notes",mgr:"Management",sup:"Supervisor",del:"Delete",sure:"Are you sure?",allT:"All",ty_feed:"Feed",ty_maint:"Maintenance",ty_med:"Medicine",ty_saw:"Sawdust",itemName:"Medicine name",desc:"Describe the problem or need",normal:"Normal",urgent:"Urgent",box:"Boxes",bottle:"Bottles",truck:"Truckloads",st_done:"Done",done:"Mark done",badDesc:"Describe the maintenance issue",badItem:"Enter the name",nDec:"Update on your request",users:"Users",off:"Disabled",enable:"Enable",disable:"Disable",resetPw:"Reset password",resetSent:"Password reset email sent",noUsers:"No users",disabledMsg:"This account is disabled. Contact the manager.",flock:"Flock",chicks:"Chicks placed",age:"Flock age (days)",mortPct:"Cumulative mortality",left:"Remaining",saveFlock:"Save flock info",badFlock:"Enter chick count and placement date",delFarm:"Delete farm",typeName:"To confirm, type the farm name exactly:",farmHasUsers:"This farm still has users. Move them to another farm first",needNet:"Deleting needs an internet connection",deleted:"Farm deleted",ty_fuel:"Fuel",ty_engine:"Diesel engine",ty_clean:"Cleaning",liter:"Liters",barrel:"Barrels",can:"Jerrycans",pcs:"Pieces",k_diesel:"Diesel",k_gasoline:"Gasoline",cleanName:"Item name",loading:"Chicken loading",newLoad:"New loading",plate:"Vehicle number",loadCount:"Birds loaded",driver:"Driver name",driverPhone:"Driver phone",slaughter:"Slaughterhouse",saveLoad:"Save loading",noLoads:"No loadings yet",birds:"birds",loaded:"Loaded",badLoad:"Enter vehicle, house, count, driver and slaughterhouse",badDate:"Pick a date",badNum:"Enter valid numbers: mortality must be a whole number, no negatives",futureDay:"Future dates are not allowed",oldDay:"You cannot edit a day older than 2 days. Contact the manager",bigMort:"Mortality for this day is very high (over 5%). Are you sure?",replaceDay:"This day is already recorded. Replace it?",histBtn:"Edit history for this day",noHist:"No edits for this day",other:"عربي"}
+date:"Date",am:"AM",pm:"PM",tot:"Total",cum:"Cumulative",mort:"Mortality",feed:"Feed",none:"No records yet",tap:"Tap any day to edit it.",rep:"Report",p7:"Last 7 days",p30:"Last 30 days",pall:"All",img:"Save as image",shr:"Share",noshare:"Sharing is not supported here; the image was saved instead",feedReq:"Requests",notes:"Notes",newReq:"New request",allH:"All houses / general",qty:"Quantity",bag:"Bags",kg:"Kg",rnote:"Note (optional)",send:"Send request",noReq:"No requests",st_pending:"Pending",st_approved:"Approved",st_rejected:"Rejected",st_delivered:"Delivered",approve:"Approve",reject:"Reject",deliver:"Mark delivered",reason:"Reason for rejection (optional)",reply:"Management reply",badQty:"Enter a valid quantity",newNote:"New note",ntext:"Write a note...",post:"Post",noNotes:"No notes",mgr:"Management",sup:"Supervisor",del:"Delete",sure:"Are you sure?",allT:"All",ty_feed:"Feed",ty_maint:"Maintenance",ty_med:"Medicine",ty_saw:"Sawdust",itemName:"Medicine name",desc:"Describe the problem or need",normal:"Normal",urgent:"Urgent",box:"Boxes",bottle:"Bottles",truck:"Truckloads",st_done:"Done",done:"Mark done",badDesc:"Describe the maintenance issue",badItem:"Enter the name",nDec:"Update on your request",users:"Users",off:"Disabled",enable:"Enable",disable:"Disable",resetPw:"Reset password",resetSent:"Password reset email sent",noUsers:"No users",disabledMsg:"This account is disabled. Contact the manager.",flock:"Flock",chicks:"Chicks placed",age:"Flock age (days)",mortPct:"Cumulative mortality",left:"Remaining",saveFlock:"Save flock info",badFlock:"Enter chick count and placement date",delFarm:"Delete farm",typeName:"To confirm, type the farm name exactly:",farmHasUsers:"This farm still has users. Move them to another farm first",needNet:"Deleting needs an internet connection",deleted:"Farm deleted",ty_fuel:"Fuel",ty_engine:"Diesel engine",ty_clean:"Cleaning",liter:"Liters",barrel:"Barrels",can:"Jerrycans",pcs:"Pieces",k_diesel:"Diesel",k_gasoline:"Gasoline",cleanName:"Item name",loading:"Chicken loading",newLoad:"New loading",plate:"Vehicle number",loadCount:"Birds loaded",driver:"Driver name",driverPhone:"Driver phone",slaughter:"Slaughterhouse",saveLoad:"Save loading",noLoads:"No loadings yet",birds:"birds",loaded:"Loaded",badLoad:"Enter vehicle, house, count, driver and slaughterhouse",badDate:"Pick a date",badNum:"Enter valid numbers: mortality must be a whole number, no negatives",futureDay:"Future dates are not allowed",oldDay:"You cannot edit a day older than 2 days. Contact the manager",bigMort:"Mortality for this day is very high (over 5%). Are you sure?",replaceDay:"This day is already recorded. Replace it?",histBtn:"Edit history for this day",noHist:"No edits for this day",xRec:"Records",xHouse:"House",xNo:"No.",xBy:"By",xDetail:"Details",xStart:"Placement date",xPct:"Mortality %",xRole:"Role",xText:"Text",xType:"Type",xUnit:"Unit",xStatus:"Status",xExport:"Export Excel",xAll:"Export all data (Excel)",xBusy:"Preparing file…",xNoLib:"Excel library not loaded. Check internet and try again",other:"عربي"}
 };
 let lang="ar";try{lang=localStorage.getItem("lang")||"ar"}catch{}
 const t=k=>T[lang][k];
@@ -113,7 +114,7 @@ async function farmsView(){
   <input id="ue" type="email" dir="ltr" placeholder="${t("uEmail")}"><input id="up" type="text" dir="ltr" placeholder="${t("uPass")}">
   <select id="uf">${farms.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join("")}</select>
   <div class="err" id="err"></div><button class="btn" id="au">${t("mkUser")}</button></div>`;
-  main.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>housesView(b.dataset.f));watchFarms(farms);main.insertAdjacentHTML("afterbegin",`<button class="btn alt" id="um" style="margin-bottom:10px">${t("users")}</button>`);$("#um").onclick=usersView;
+  main.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>housesView(b.dataset.f));watchFarms(farms);main.insertAdjacentHTML("afterbegin",`<button class="btn alt" id="um" style="margin-bottom:10px">${t("users")}</button>`);$("#um").onclick=usersView;main.insertAdjacentHTML("beforeend",`<button class="btn alt" id="ux" style="width:100%;margin-top:4px">${t("xAll")}</button>`);$("#ux").onclick=exportAll;
   $("#af").onclick=async()=>{const v=$("#fn").value.trim();if(!v)return;await addDoc(collection(db,"farms"),{name:v});farmsView()};
   $("#au").onclick=async()=>{
     const e=$("#ue").value.trim(),p=$("#up").value,f=$("#uf").value;
@@ -150,18 +151,18 @@ async function houseView(farmId,hid,hname){
     const tm=n(r.mM)+n(r.mE),tf=n(r.fM)+n(r.fE);cm+=tm;cf+=tf;
     return {...r,tm,tf,cm,cf,pc:chicks?tm/chicks*100:0};
   });
-  const today=new Date().toISOString().slice(0,10);const LIMIT=0.5;rows.chicks=chicks;rows.start=start;const age=start?Math.max(0,Math.floor((Date.now()-new Date(start))/864e5))+1:0;const cpct=chicks?cm/chicks*100:0;const flockCard=()=>`<div class="card"><h2>${t("flock")}</h2><div class="sum"><div><span class="mut">${t("chicks")}</span><b>${chicks||"—"}</b></div><div><span class="mut">${t("age")}</span><b>${start?age:"—"}</b></div></div><div class="sum" style="margin-top:8px"><div><span class="mut">${t("mortPct")}</span><b style="color:var(--dead)">${chicks?cpct.toFixed(2)+"%":"—"}</b></div><div><span class="mut">${t("left")}</span><b>${chicks?chicks-cm-loaded:"—"}</b></div></div><div class="mut" style="margin-top:6px">${t("loaded")}: ${loaded}</div>${me.role==="manager"?`<div class="row" style="margin-top:10px"><input id="fch" type="number" min="1" inputmode="numeric" placeholder="${t("chicks")}" value="${chicks||""}"><input id="fdt" type="date" value="${start}"></div><button class="btn alt" id="fsv">${t("saveFlock")}</button>`:""}</div>`;
+  const today=dayStr(0);const LIMIT=0.5;rows.chicks=chicks;rows.start=start;const age=start?Math.max(0,Math.floor((Date.now()-new Date(start))/864e5))+1:0;const cpct=chicks?cm/chicks*100:0;const flockCard=()=>`<div class="card"><h2>${t("flock")}</h2><div class="sum"><div><span class="mut">${t("chicks")}</span><b>${chicks||"—"}</b></div><div><span class="mut">${t("age")}</span><b>${start?age:"—"}</b></div></div><div class="sum" style="margin-top:8px"><div><span class="mut">${t("mortPct")}</span><b style="color:var(--dead)">${chicks?cpct.toFixed(2)+"%":"—"}</b></div><div><span class="mut">${t("left")}</span><b>${chicks?chicks-cm-loaded:"—"}</b></div></div><div class="mut" style="margin-top:6px">${t("loaded")}: ${loaded}</div>${me.role==="manager"?`<div class="row" style="margin-top:10px"><input id="fch" type="number" min="1" inputmode="numeric" placeholder="${t("chicks")}" value="${chicks||""}"><input id="fdt" type="date" value="${start}"></div><button class="btn alt" id="fsv">${t("saveFlock")}</button>`:""}</div>`;
   main.innerHTML=flockCard()+`<div class="sum"><div><span class="mut">${t("tM")}</span><b style="color:var(--dead)">${cm}</b></div><div><span class="mut">${t("tF")}</span><b style="color:var(--feed)">${cf}</b></div></div>
   <div class="card" style="margin-top:12px"><h2>${t("log")}</h2>
   <input id="dt" type="date" value="${today}">
   <div class="row"><div><label class="mut">${t("mAM")}</label><input id="mM" type="number" min="0" inputmode="numeric"></div><div><label class="mut">${t("mPM")}</label><input id="mE" type="number" min="0" inputmode="numeric"></div>
   <div><label class="mut">${t("fAM")}</label><input id="fM" type="number" min="0" inputmode="numeric"></div><div><label class="mut">${t("fPM")}</label><input id="fE" type="number" min="0" inputmode="numeric"></div></div>
   <button class="btn" id="sv">${t("save")}</button>${me.role==="manager"?`<button class="btn alt" id="hv" style="margin-top:8px">${t("histBtn")}</button><div id="hl"></div>`:""}</div>
-  <div class="card"><h2>${t("rep")}</h2><select id="per"><option value="7">${t("p7")}</option><option value="30">${t("p30")}</option><option value="all">${t("pall")}</option></select><div class="row"><button class="btn" id="si">${t("img")}</button><button class="btn alt" id="sh">${t("shr")}</button></div></div>
+  <div class="card"><h2>${t("rep")}</h2><select id="per"><option value="7">${t("p7")}</option><option value="30">${t("p30")}</option><option value="all">${t("pall")}</option></select><div class="row"><button class="btn" id="si">${t("img")}</button><button class="btn alt" id="sh">${t("shr")}</button></div><button class="btn alt" id="sx" style="margin-top:8px;width:100%">${t("xExport")}</button></div>
   <div class="card wrap"><table><tr><th class="g"></th><th class="d g" colspan="4">${t("mort")}</th><th class="f g" colspan="4">${t("feed")}</th></tr><tr><th>${t("date")}</th><th class="d">${t("am")}</th><th class="d">${t("pm")}</th><th class="d">${t("tot")}</th><th class="d">${t("cum")}</th><th class="f">${t("am")}</th><th class="f">${t("pm")}</th><th class="f">${t("tot")}</th><th class="f">${t("cum")}</th></tr>
   ${rows.map(r=>`<tr data-d="${r.d}"><td>${r.d}</td><td>${n(r.mM)}</td><td>${n(r.mE)}</td><td${chicks&&r.pc>LIMIT?` class="hot"`:""}>${r.tm}${chicks?`<small class="mut"> ${r.pc.toFixed(2)}%</small>`:""}</td><td class="c">${r.cm}</td><td>${n(r.fM)}</td><td>${n(r.fE)}</td><td>${r.tf}</td><td class="c">${r.cf}</td></tr>`).join("")||`<tr><td colspan="9" class="mut">${t("none")}</td></tr>`}</table>
   <p class="mut">${t("tap")}</p></div>`;
-  $("#si").onclick=()=>report(rows,hname,false);$("#sh").onclick=()=>report(rows,hname,true);const fsv=$("#fsv");if(fsv)fsv.onclick=async()=>{const c=Number($("#fch").value),d=$("#fdt").value;if(!(c>0)||!d)return alert(t("badFlock"));await updateDoc(doc(db,"farms",farmId,"houses",hid),{chicks:c,start:d});houseView(farmId,hid,hname)};
+  $("#si").onclick=()=>report(rows,hname,false);$("#sx").onclick=()=>exportHouse(rows,hname,chicks);$("#sh").onclick=()=>report(rows,hname,true);const fsv=$("#fsv");if(fsv)fsv.onclick=async()=>{const c=Number($("#fch").value),d=$("#fdt").value;if(!(c>0)||!d)return alert(t("badFlock"));await updateDoc(doc(db,"farms",farmId,"houses",hid),{chicks:c,start:d});houseView(farmId,hid,hname)};
   main.querySelectorAll("tr[data-d]").forEach(tr=>tr.onclick=()=>{
     const r=recs.find(x=>x.d===tr.dataset.d);
     $("#dt").value=r.d;["mM","mE","fM","fE"].forEach(k=>$("#"+k).value=n(r[k]));scrollTo(0,0);
@@ -430,7 +431,8 @@ async function deleteFarm(f){
 }
 
 /* ---------- حماية السجلات وسجل التعديلات ---------- */
-const dayStr=k=>new Date(Date.now()+k*864e5).toISOString().slice(0,10);
+const pad2=x=>String(x).padStart(2,"0"),ymd=d=>d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
+const dayStr=k=>ymd(new Date(Date.now()+k*864e5)),tsDay=ts=>ts?ymd(new Date(ts)):"";
 const fmtRec=r=>`${t("mort")}: ${n(r.mM)}+${n(r.mE)} · ${t("feed")}: ${n(r.fM)}+${n(r.fE)}`;
 
 async function saveDay(farmId,hid,d,recs,chicks){
@@ -452,6 +454,81 @@ async function showHist(farmId,hid){
   const d=$("#dt").value;if(!d)return alert(t("badDate"));
   const hs=await getDocs(query(collection(db,"farms",farmId,"houses",hid,"records",d,"history"),orderBy("ts","desc"),limit(20)));
   $("#hl").innerHTML=hs.docs.map(x=>{const v=x.data();return `<div class="mut" style="margin-top:6px">${fmt(v.ts)} · ${esc(v.by||"")}<br>${fmtRec(v.old||{})} → ${fmtRec(v.new||{})}</div>`}).join("")||`<p class="mut">${t("noHist")}</p>`;
+}
+
+/* ---------- تصدير Excel ---------- */
+const badSheet=/[\\\/?*\[\]:]/g;
+function exportHouse(rows,hname,chicks){
+  if(typeof XLSX==="undefined")return alert(t("xNoLib"));
+  if(!rows.length)return alert(t("none"));
+  const M=t("mort"),F=t("feed");
+  const head=[t("xNo"),t("date"),M+" "+t("am"),M+" "+t("pm"),M+" "+t("tot"),M+" "+t("cum"),F+" "+t("am"),F+" "+t("pm"),F+" "+t("tot"),F+" "+t("cum")];
+  if(chicks)head.push(t("xPct"));
+  const data=[[fname+" — "+hname],[],head,...rows.map((r,i)=>{
+    const a=[i+1,r.d,n(r.mM),n(r.mE),r.tm,r.cm,n(r.fM),n(r.fE),r.tf,r.cf];
+    if(chicks)a.push(Number(r.pc.toFixed(2)));
+    return a;
+  })];
+  const ws=XLSX.utils.aoa_to_sheet(data);
+  ws["!cols"]=head.map((h,i)=>({wch:i===1?12:14}));
+  ws["!merges"]=[{s:{r:0,c:0},e:{r:0,c:head.length-1}}];
+  const wb=XLSX.utils.book_new();
+  if(lang==="ar")wb.Workbook={Views:[{RTL:true}]};
+  XLSX.utils.book_append_sheet(wb,ws,String(hname).replace(badSheet," ").slice(0,28)||"House");
+  XLSX.writeFile(wb,(fname+"-"+hname+"-"+dayStr(0)+".xlsx").replace(badSheet,"_"));
+}
+
+async function exportAll(){
+  if(typeof XLSX==="undefined")return alert(t("xNoLib"));
+  if(!navigator.onLine)return alert(t("needNet"));
+  toast(t("xBusy"));
+  try{
+    const fs0=await _gd(collection(db,"farms"));
+    const recs=[],flocks=[],reqs=[],loads=[],notes=[];
+    for(const f of fs0.docs){
+      const fn=f.data().name||f.id;
+      const [hs,rq,ld,nt]=await Promise.all(["houses","feedRequests","loadings","notes"].map(c=>_gd(collection(db,"farms",f.id,c))));
+      const loadedBy={};
+      ld.docs.forEach(d=>{
+        const x=d.data();loadedBy[x.houseId]=(loadedBy[x.houseId]||0)+n(x.count);
+        loads.push([fn,x.houseName||"",tsDay(x.ts),x.plate||"",n(x.count),x.driver||"",x.phone||"",x.slaughter||"",x.by||""]);
+      });
+      for(const h of hs.docs){
+        const hd=h.data(),hn=hd.name||h.id;
+        const rs=await _gd(collection(h.ref,"records"));
+        const list=rs.docs.map(d=>({d:d.id,...d.data()})).sort((a,b)=>a.d<b.d?-1:1);
+        let cm=0,cf=0;
+        list.forEach(r=>{
+          const tm=n(r.mM)+n(r.mE),tf=n(r.fM)+n(r.fE);cm+=tm;cf+=tf;
+          recs.push([fn,hn,r.d,n(r.mM),n(r.mE),tm,cm,n(r.fM),n(r.fE),tf,cf,r.by||""]);
+        });
+        const ch=n(hd.chicks),lo=loadedBy[h.id]||0;
+        flocks.push([fn,hn,ch||"",hd.start||"",cm,ch?Number((cm/ch*100).toFixed(2)):"",lo,ch?ch-cm-lo:""]);
+      }
+      rq.docs.forEach(d=>{
+        const x=d.data();
+        reqs.push([fn,t("ty_"+(x.type||"feed")),x.houseName||"",x.desc||[x.kind?t("k_"+x.kind):"",x.item||""].filter(Boolean).join(" "),x.qty||"",x.unit?t(x.unit):"",t("st_"+x.status),x.by||"",tsDay(x.ts),x.reply||""]);
+      });
+      nt.docs.forEach(d=>{
+        const x=d.data();
+        notes.push([fn,x.role==="manager"?t("mgr"):t("sup"),x.by||"",tsDay(x.ts),x.text||""]);
+      });
+    }
+    const wb=XLSX.utils.book_new();
+    if(lang==="ar")wb.Workbook={Views:[{RTL:true}]};
+    const add=(name,head,rows)=>{
+      const ws=XLSX.utils.aoa_to_sheet([head,...rows]);
+      ws["!cols"]=head.map(()=>({wch:16}));
+      XLSX.utils.book_append_sheet(wb,ws,String(name).replace(badSheet," ").slice(0,31));
+    };
+    const M=t("mort"),F=t("feed");
+    add(t("xRec"),[t("farm"),t("xHouse"),t("date"),M+" "+t("am"),M+" "+t("pm"),M+" "+t("tot"),M+" "+t("cum"),F+" "+t("am"),F+" "+t("pm"),F+" "+t("tot"),F+" "+t("cum"),t("xBy")],recs);
+    add(t("flock"),[t("farm"),t("xHouse"),t("chicks"),t("xStart"),M+" "+t("cum"),t("xPct"),t("loaded"),t("left")],flocks);
+    add(t("feedReq"),[t("farm"),t("xType"),t("xHouse"),t("xDetail"),t("qty"),t("xUnit"),t("xStatus"),t("xBy"),t("date"),t("reply")],reqs);
+    add(t("loading"),[t("farm"),t("xHouse"),t("date"),t("plate"),t("loadCount"),t("driver"),t("driverPhone"),t("slaughter"),t("xBy")],loads);
+    add(t("notes"),[t("farm"),t("xRole"),t("xBy"),t("date"),t("xText")],notes);
+    XLSX.writeFile(wb,"farms-backup-"+dayStr(0)+".xlsx");
+  }catch(e){alert(t("fail")+(e.code||e.message))}
 }
 </script>
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))</script>

@@ -1,6 +1,6 @@
-const C="farms-v9";
+const C="farms-v10";
 const CORE=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png"];
-const EXT=["https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js","https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js","https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js","https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"];
+const EXT=["https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js","https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js","https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js","https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js","https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"];
 const HOSTS=["www.gstatic.com","cdnjs.cloudflare.com","fonts.googleapis.com","fonts.gstatic.com"];
 self.addEventListener("install",e=>{
   e.waitUntil(caches.open(C).then(async c=>{await c.addAll(CORE);await Promise.all(EXT.map(u=>c.add(u).catch(()=>{})))}));
